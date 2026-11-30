@@ -1,0 +1,588 @@
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Forum&amp;family=Jost:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+
+<section class="vip-about" id="about">
+  <div class="vip-about-bg">
+    <span class="vip-about-orb orb-one"></span>
+    <span class="vip-about-orb orb-two"></span>
+  </div>
+
+  <div class="vip-about-container">
+    <div class="vip-about-media">
+      <div class="vip-about-frame">
+        <img 
+          src="https://vipnailsllc.com/wp-content/uploads/2026/07/arafed-woman-with-long-nails-ring-her-finger-generative-ai-scaled.jpg" 
+          alt="Solar Nails &amp; Lounge nail salon in Camarillo CA"
+        >
+      </div>
+
+      <div class="vip-about-card">
+        <span>Solar Nails &amp; Lounge</span>
+        <strong>Beauty • Care • Relaxation</strong>
+      </div>
+    </div>
+
+    <div class="vip-about-content">
+      <span class="vip-about-label">About Us</span>
+
+      <h2>Welcome To Solar Nails &amp; Lounge</h2>
+
+      <p>
+        At Solar Nails &amp; Lounge, we believe every nail service should feel relaxing,
+        beautiful, and carefully designed for you. Located in Camarillo, CA,
+        our salon offers a feminine and modern atmosphere where you can enjoy
+        quality nail care, elegant finishes, and thoughtful service.
+      </p>
+
+      <p>
+        Whether you are looking for a fresh manicure, a relaxing pedicure, or a
+        polished new look, our goal is to help you feel confident, refreshed,
+        and beautifully cared for from the moment you walk in.
+      </p>
+
+      <div class="vip-about-details">
+        <div class="vip-detail-box">
+          <span>Address</span>
+          <strong>2125 Pickwick Dr, Camarillo, CA 93010</strong>
+        </div>
+
+        <div class="vip-detail-box">
+          <span>Phone</span>
+          <strong>
+            <a href="tel:+18053841122">(805) 384-1122</a>
+          </strong>
+        </div>
+      </div>
+
+      <div class="vip-hours">
+        <div class="vip-hours-head">
+          <span>Business Hours</span>
+          <h3>Visit Us Today</h3>
+        </div>
+
+        <ul>
+          <li>
+            <span>Mon - Sat</span>
+            <strong>9:00 AM - 7:00 PM</strong>
+          </li>
+          <li>
+            <span>Sun</span>
+            <strong>Closed</strong>
+          </li>
+        </ul>
+      </div>
+
+      <div class="vip-about-actions">
+        <a href="tel:+18053841122" class="vip-about-btn main">Call Now</a>
+        <a 
+          href="https://www.google.com/maps/search/?api=1&amp;query=Solar+Nails+%26+Lounge+2125+Pickwick+Dr+Camarillo+CA+93010" 
+          target="_blank" 
+          rel="noopener"
+          class="vip-about-btn light"
+        >
+          Get Direction
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vip-about {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 110px 0;
+    font-family: "Jost", sans-serif;
+    color: #604b34;
+    background:
+      radial-gradient(circle at 12% 12%, rgba(96, 75, 52, 0.12), transparent 28%),
+      linear-gradient(135deg, #ddcbb0 0%, #c5a67e 100%);
+  }
+
+  .vip-about-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .vip-about-orb {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    background: rgba(96, 75, 52, 0.08);
+    animation: vipAboutFloat 8s ease-in-out infinite alternate;
+  }
+
+  .orb-one {
+    width: 300px;
+    height: 300px;
+    left: -120px;
+    top: 80px;
+  }
+
+  .orb-two {
+    width: 220px;
+    height: 220px;
+    right: -80px;
+    bottom: 90px;
+    animation-delay: 1.5s;
+  }
+
+  @keyframes vipAboutFloat {
+    from {
+      transform: translateY(0) scale(1);
+    }
+
+    to {
+      transform: translateY(-24px) scale(1.08);
+    }
+  }
+
+  .vip-about-container {
+    position: relative;
+    z-index: 2;
+    width: min(1200px, 90%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    align-items: center;
+    gap: 70px;
+  }
+
+  .vip-about-media {
+    position: relative;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .vip-about-media::before {
+    content: "";
+    position: absolute;
+    width: 88%;
+    height: 88%;
+    border: 1px solid rgba(96, 75, 52, 0.16);
+    border-radius: 48% 52% 58% 42% / 46% 42% 58% 54%;
+    animation: vipAboutMorph 7s ease-in-out infinite alternate;
+  }
+
+  @keyframes vipAboutMorph {
+    from {
+      border-radius: 48% 52% 58% 42% / 46% 42% 58% 54%;
+      transform: rotate(0deg);
+    }
+
+    to {
+      border-radius: 58% 42% 46% 54% / 52% 58% 42% 48%;
+      transform: rotate(7deg);
+    }
+  }
+
+  .vip-about-frame {
+    position: relative;
+    z-index: 2;
+    width: min(430px, 84vw);
+    height: 540px;
+    border-radius: 230px 230px 34px 34px;
+    overflow: hidden;
+    box-shadow: 0 34px 72px rgba(96, 75, 52, 0.22);
+  }
+
+  .vip-about-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, transparent 46%, rgba(96, 75, 52, 0.48)),
+      radial-gradient(circle at top, rgba(255, 255, 255, 0.28), transparent 36%);
+  }
+
+  .vip-about-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .vip-about-card {
+    position: absolute;
+    right: 0;
+    bottom: 65px;
+    z-index: 4;
+    width: 230px;
+    padding: 22px;
+    border-radius: 26px;
+    color: #f8f0e5;
+    background: rgba(96, 75, 52, 0.94);
+    box-shadow: 0 22px 45px rgba(96, 75, 52, 0.22);
+    animation: vipAboutCardFloat 4s ease-in-out infinite;
+  }
+
+  @keyframes vipAboutCardFloat {
+    0%, 100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  .vip-about-card span {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.78;
+  }
+
+  .vip-about-card strong {
+    display: block;
+    font-family: "Forum", serif;
+    font-size: 28px;
+    line-height: 1.05;
+    font-weight: 400;
+  }
+
+  .vip-about-content {
+    position: relative;
+  }
+
+  .vip-about-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #604b34;
+  }
+
+  .vip-about-label::before {
+    content: "";
+    width: 44px;
+    height: 1px;
+    background: #604b34;
+  }
+
+  .vip-about-content h2 {
+    max-width: 640px;
+    margin: 0;
+    font-family: "Forum", serif;
+    font-size: clamp(46px, 6vw, 78px);
+    line-height: 0.98;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    color: #604b34;
+  }
+
+  .vip-about-content p {
+    max-width: 650px;
+    margin: 24px 0 0;
+    font-size: 16.5px;
+    line-height: 1.85;
+    color: rgba(96, 75, 52, 0.78);
+  }
+
+  .vip-about-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 34px;
+  }
+
+  .vip-detail-box {
+    padding: 18px 20px;
+    border: 1px solid rgba(96, 75, 52, 0.13);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(14px);
+  }
+
+  .vip-detail-box span {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(96, 75, 52, 0.62);
+  }
+
+  .vip-detail-box strong,
+  .vip-detail-box a {
+    color: #604b34;
+    font-size: 15px;
+    line-height: 1.45;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .vip-hours {
+    margin-top: 24px;
+    padding: 24px;
+    border-radius: 28px;
+    background: rgba(96, 75, 52, 0.94);
+    color: #f8f0e5;
+    box-shadow: 0 22px 50px rgba(96, 75, 52, 0.18);
+  }
+
+  .vip-hours-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(225, 219, 207, 0.22);
+  }
+
+  .vip-hours-head span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  .vip-hours-head h3 {
+    margin: 0;
+    font-family: "Forum", serif;
+    font-size: 32px;
+    line-height: 1;
+    font-weight: 400;
+  }
+
+  .vip-hours ul {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+  }
+
+  .vip-hours li {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(225, 219, 207, 0.15);
+  }
+
+  .vip-hours li:last-child {
+    border-bottom: 0;
+  }
+
+  .vip-hours li span {
+    font-size: 14px;
+    color: rgba(225, 219, 207, 0.78);
+  }
+
+  .vip-hours li strong {
+    font-size: 14px;
+    font-weight: 500;
+    text-align: right;
+    color: #f8f0e5;
+  }
+
+  .vip-about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+  }
+
+  .vip-about-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px;
+    min-height: 52px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: 0.35s ease;
+  }
+
+  .vip-about-btn.main {
+    color: #ffffff;
+    background: #604b34;
+    box-shadow: 0 16px 36px rgba(96, 75, 52, 0.22);
+  }
+
+  .vip-about-btn.light {
+    color: #604b34;
+    border: 1px solid rgba(96, 75, 52, 0.26);
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .vip-about-btn:hover {
+    transform: translateY(-4px);
+  }
+
+  .vip-about-btn.light:hover {
+    color: #ffffff;
+    background: #604b34;
+  }
+
+  @media (max-width: 991px) {
+    .vip-about {
+      padding: 82px 0;
+    }
+
+    .vip-about-container {
+      grid-template-columns: 1fr;
+      gap: 46px;
+      text-align: center;
+    }
+
+    .vip-about-media {
+      min-height: 520px;
+      order: 2;
+    }
+
+    .vip-about-content {
+      order: 1;
+    }
+
+    .vip-about-label {
+      justify-content: center;
+    }
+
+    .vip-about-content p {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .vip-about-details {
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .vip-about-actions {
+      justify-content: center;
+    }
+
+    .vip-about-card {
+      right: 50%;
+      transform: translateX(50%);
+      bottom: 38px;
+      animation: vipAboutCardFloatMobile 4s ease-in-out infinite;
+    }
+
+    @keyframes vipAboutCardFloatMobile {
+      0%, 100% {
+        transform: translateX(50%) translateY(0);
+      }
+
+      50% {
+        transform: translateX(50%) translateY(-12px);
+      }
+    }
+  }
+
+  @media (max-width: 575px) {
+    .vip-about {
+      padding: 64px 0;
+    }
+
+    .vip-about-container {
+      width: 88%;
+      gap: 38px;
+    }
+
+    .vip-about-content h2 {
+      font-size: 44px;
+    }
+
+    .vip-about-content p {
+      font-size: 15.5px;
+      line-height: 1.75;
+    }
+
+    .vip-about-details {
+      grid-template-columns: 1fr;
+      margin-top: 28px;
+    }
+
+    .vip-hours {
+      padding: 20px;
+      border-radius: 24px;
+      text-align: left;
+    }
+
+    .vip-hours-head {
+      display: block;
+    }
+
+    .vip-hours-head h3 {
+      margin-top: 8px;
+      font-size: 29px;
+    }
+
+    .vip-hours li {
+      align-items: flex-start;
+    }
+
+    .vip-hours li span,
+    .vip-hours li strong {
+      font-size: 13.5px;
+    }
+
+    .vip-about-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .vip-about-btn {
+      width: 100%;
+      min-height: 50px;
+    }
+
+    .vip-about-media {
+      min-height: 430px;
+    }
+
+    .vip-about-frame {
+      width: 100%;
+      height: 380px;
+      border-radius: 190px 190px 28px 28px;
+    }
+
+    .vip-about-card {
+      width: 200px;
+      padding: 18px;
+      bottom: 8px;
+    }
+
+    .vip-about-card strong {
+      font-size: 24px;
+    }
+  }
+</style>
+
+<style>
+  /* Independent text colors keep the beige palette dimensional. */
+  .vip-about-content h2,
+  .vip-detail-box strong,
+  .vip-detail-box a {
+    color: #3e3225;
+  }
+
+  .vip-about-content p {
+    color: #5f584f;
+  }
+
+  .vip-about-label,
+  .vip-detail-box span {
+    color: #785a36;
+  }
+</style>

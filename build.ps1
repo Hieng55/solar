@@ -1,0 +1,472 @@
+$ErrorActionPreference = 'Stop'
+
+$projectRoot = $PSScriptRoot
+$sectionFiles = @(
+  '01-hero.html',
+  '02-about.html',
+  '03-services.html',
+  '04-reviews.html',
+  '05-contact.html'
+)
+
+$sections = foreach ($sectionFile in $sectionFiles) {
+  $sectionPath = Join-Path $projectRoot $sectionFile
+  $content = [System.IO.File]::ReadAllText($sectionPath)
+  [regex]::Replace(
+    $content,
+    '(?s)^\s*<!-- Google Fonts -->\s*<link\s+.*?rel="stylesheet"\s*/?>\s*',
+    ''
+  )
+}
+
+$serviceMenu = [System.IO.File]::ReadAllText(
+  (Join-Path $projectRoot 'service-menu.html')
+)
+
+$pageStart = @'
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8F0E5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Solar Nails">
+  <meta name="description" content="Solar Nails &amp; Lounge in Camarillo, California. Manicures, pedicures, nail enhancements, waxing, and beauty services.">
+  <title>Solar Nails &amp; Lounge | Camarillo, CA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Forum&amp;family=Jost:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      background: #ddcbb0;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      min-height: 72px;
+      padding: 6px clamp(18px, 5vw, 76px);
+      border-bottom: 1px solid rgba(96, 75, 52, 0.12);
+      background: rgba(255, 253, 249, 0.94);
+      box-shadow: 0 8px 28px rgba(68, 32, 36, 0.08);
+      backdrop-filter: blur(16px);
+    }
+
+    .site-brand {
+      display: inline-flex;
+      align-items: center;
+      flex: 0 0 auto;
+    }
+
+    .site-brand img {
+      display: block;
+      width: 154px;
+      height: 56px;
+      object-fit: contain;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(15px, 2.2vw, 34px);
+      font: 500 0.82rem/1 'Jost', sans-serif;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .site-nav a {
+      color: #604b34;
+      text-decoration: none;
+      transition: opacity 180ms ease;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      opacity: 0.62;
+    }
+
+    .site-nav .site-call {
+      padding: 12px 18px;
+      border-radius: 999px;
+      color: #ffffff;
+      background: #604b34;
+    }
+
+    .site-footer {
+      padding: 24px;
+      color: #f8f0e5;
+      background: #604b34;
+      text-align: center;
+      font: 400 0.9rem/1.6 'Jost', sans-serif;
+    }
+
+    .site-footer a {
+      color: inherit;
+    }
+
+    .mobile-page-menu,
+    .app-nav {
+      display: none;
+    }
+
+    @media (max-width: 820px) {
+      html {
+        scroll-padding-top: 72px;
+      }
+
+      body {
+        min-height: 100svh;
+        padding-bottom: calc(78px + env(safe-area-inset-bottom));
+        background: #f8f0e5;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .site-header {
+        position: sticky;
+        min-height: 64px;
+        flex-direction: row;
+        gap: 12px;
+        padding: calc(7px + env(safe-area-inset-top)) 16px 7px;
+        border-bottom-color: rgba(96, 75, 52, 0.1);
+        background: rgba(248, 240, 229, 0.94);
+        box-shadow: 0 8px 30px rgba(96, 75, 52, 0.1);
+      }
+
+      .site-brand img {
+        width: 124px;
+        height: 48px;
+      }
+
+      .site-nav {
+        display: none;
+      }
+
+      .mobile-page-menu {
+        position: fixed;
+        top: calc(10px + env(safe-area-inset-top));
+        right: 16px;
+        z-index: 4000;
+        display: block;
+      }
+
+      .mobile-page-menu summary {
+        position: relative;
+        z-index: 2;
+        width: 44px;
+        height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border-radius: 50%;
+        color: #ffffff;
+        background: #604b34;
+        box-shadow: 0 9px 22px rgba(96, 75, 52, 0.2);
+        cursor: pointer;
+        list-style: none;
+      }
+
+      .mobile-page-menu summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .hamburger-icon,
+      .hamburger-icon::before,
+      .hamburger-icon::after {
+        width: 19px;
+        height: 2px;
+        display: block;
+        border-radius: 999px;
+        background: currentColor;
+        transition: transform 0.22s ease, opacity 0.22s ease;
+      }
+
+      .hamburger-icon {
+        position: relative;
+      }
+
+      .hamburger-icon::before,
+      .hamburger-icon::after {
+        content: "";
+        position: absolute;
+        left: 0;
+      }
+
+      .hamburger-icon::before { top: -6px; }
+      .hamburger-icon::after { top: 6px; }
+
+      .mobile-page-menu[open] .hamburger-icon {
+        background: transparent;
+      }
+
+      .mobile-page-menu[open] .hamburger-icon::before {
+        top: 0;
+        transform: rotate(45deg);
+      }
+
+      .mobile-page-menu[open] .hamburger-icon::after {
+        top: 0;
+        transform: rotate(-45deg);
+      }
+
+      .mobile-menu-panel {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        width: 100%;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        padding: calc(84px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+        border: 0;
+        border-radius: 0;
+        background:
+          radial-gradient(circle at 100% 0%, rgba(197, 166, 126, 0.35), transparent 34%),
+          linear-gradient(155deg, #f8f0e5, #eadeca);
+        box-shadow: none;
+        backdrop-filter: blur(18px);
+        overflow-y: auto;
+        animation: mobileMenuIn 0.24s ease both;
+      }
+
+      @keyframes mobileMenuIn {
+        from { opacity: 0; transform: translateY(-12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .mobile-menu-panel > span {
+        display: block;
+        padding: 8px 8px 18px;
+        color: #785a36;
+        font: 700 10px/1 "Jost", sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .mobile-menu-links {
+        display: grid;
+        gap: 8px;
+      }
+
+      .mobile-menu-links a {
+        min-height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 16px;
+        border: 1px solid rgba(96, 75, 52, 0.1);
+        border-radius: 18px;
+        color: #3e3225;
+        background: rgba(248, 240, 229, 0.5);
+        font: 600 16px/1 "Jost", sans-serif;
+        text-decoration: none;
+      }
+
+      .mobile-menu-links a::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-top: 1.5px solid currentColor;
+        border-right: 1.5px solid currentColor;
+        color: #c5a67e;
+        transform: rotate(45deg);
+      }
+
+      .mobile-menu-links a:hover,
+      .mobile-menu-links a:focus-visible {
+        color: #ffffff;
+        background: #604b34;
+      }
+
+      .mobile-menu-call {
+        min-height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: auto;
+        border-radius: 18px;
+        color: #ffffff;
+        background: #604b34;
+        font: 700 12px/1 "Jost", sans-serif;
+        letter-spacing: 0.1em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      .mobile-page-menu[open] + .app-nav {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      body:has(.mobile-page-menu[open]) {
+        overflow: hidden;
+      }
+
+      .app-nav {
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: calc(8px + env(safe-area-inset-bottom));
+        z-index: 2000;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        min-height: 66px;
+        padding: 6px;
+        border: 1px solid rgba(96, 75, 52, 0.12);
+        border-radius: 24px;
+        background: rgba(248, 240, 229, 0.95);
+        box-shadow: 0 14px 40px rgba(62, 50, 37, 0.2);
+        backdrop-filter: blur(18px);
+      }
+
+      .app-nav a {
+        min-width: 0;
+        min-height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 4px;
+        border-radius: 18px;
+        color: #786e62;
+        font: 600 9px/1 "Jost", sans-serif;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+      }
+
+      .app-nav svg {
+        width: 21px;
+        height: 21px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.8;
+      }
+
+      body[data-page="home"] .app-nav a[data-page="home"],
+      body[data-page="about"] .app-nav a[data-page="about"],
+      body[data-page="services"] .app-nav a[data-page="services"],
+      body[data-page="reviews"] .app-nav a[data-page="reviews"],
+      body[data-page="contact"] .app-nav a[data-page="contact"] {
+        color: #ffffff;
+        background: #604b34;
+      }
+
+      .site-footer {
+        padding: 24px 20px calc(28px + env(safe-area-inset-bottom));
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <a class="site-brand" href="#home" aria-label="Solar Nails &amp; Lounge home">
+      <img src="images/solar remove background.png" alt="Solar Nails &amp; Lounge">
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#service-categories">Services</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a class="site-call" href="tel:+18053841122">Call Now</a>
+    </nav>
+  </header>
+  <details class="mobile-page-menu">
+      <summary aria-label="Open page menu"><span class="hamburger-icon" aria-hidden="true"></span></summary>
+      <div class="mobile-menu-panel">
+        <span>Explore</span>
+        <nav class="mobile-menu-links" aria-label="Mobile page menu">
+          <a href="index.html#home">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="reviews.html">Reviews</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <a class="mobile-menu-call" href="tel:+18053841122">Call Now</a>
+      </div>
+  </details>
+  <nav class="app-nav" aria-label="Mobile app navigation">
+    <a href="index.html#home" data-page="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+    <a href="about.html" data-page="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><span>About</span></a>
+    <a href="services.html" data-page="services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="7" cy="5" r="1"/><circle cx="16" cy="12" r="1"/><circle cx="10" cy="19" r="1"/></svg><span>Services</span></a>
+    <a href="reviews.html" data-page="reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Reviews</span></a>
+    <a href="contact.html" data-page="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg><span>Contact</span></a>
+  </nav>
+  <main>
+'@
+
+$pageEnd = @'
+  </main>
+  <footer class="site-footer">
+    <div>Solar Nails &amp; Lounge &middot; 2125 Pickwick Dr, Camarillo, CA 93010</div>
+    <div><a href="tel:+18053841122">(805) 384-1122</a> &middot; Mon&ndash;Sat: 9:00 AM&ndash;7:00 PM &middot; Sun: Closed</div>
+  </footer>
+</body>
+</html>
+'@
+
+function Get-PageStart {
+  param(
+    [Parameter(Mandatory)]
+    [string]$Title,
+    [Parameter(Mandatory)]
+    [string]$PageKey
+  )
+
+  $result = $pageStart.Replace(
+    'Solar Nails &amp; Lounge | Camarillo, CA',
+    $Title
+  )
+  $result = $result.Replace('href="#home"', 'href="index.html#home"')
+  $result = $result.Replace('href="#about"', 'href="about.html"')
+  $result = $result.Replace('href="#service-categories"', 'href="services.html"')
+  $result = $result.Replace('href="#reviews"', 'href="reviews.html"')
+  $result = $result.Replace('href="#contact"', 'href="contact.html"')
+  $result = $result.Replace('<body data-page="home">', ('<body data-page="' + $PageKey + '">'))
+  return $result
+}
+
+$indexStart = Get-PageStart -Title 'Solar Nails &amp; Lounge | Camarillo, CA' -PageKey 'home'
+$document = $indexStart + "`r`n" + ($sections -join "`r`n`r`n") + "`r`n" + $pageEnd
+[System.IO.File]::WriteAllText(
+  (Join-Path $projectRoot 'index.html'),
+  $document,
+  [System.Text.UTF8Encoding]::new($false)
+)
+
+$standalonePages = @(
+  @{ File = 'about.html'; Key = 'about'; Title = 'About | Solar Nails &amp; Lounge'; Section = $sections[1] },
+  @{ File = 'services.html'; Key = 'services'; Title = 'Services | Solar Nails &amp; Lounge'; Section = $serviceMenu },
+  @{ File = 'reviews.html'; Key = 'reviews'; Title = 'Reviews | Solar Nails &amp; Lounge'; Section = $sections[3] },
+  @{ File = 'contact.html'; Key = 'contact'; Title = 'Contact | Solar Nails &amp; Lounge'; Section = $sections[4] }
+)
+
+foreach ($page in $standalonePages) {
+  $standaloneStart = Get-PageStart -Title $page.Title -PageKey $page.Key
+  $standaloneDocument = $standaloneStart + "`r`n" + $page.Section + "`r`n" + $pageEnd
+  [System.IO.File]::WriteAllText(
+    (Join-Path $projectRoot $page.File),
+    $standaloneDocument,
+    [System.Text.UTF8Encoding]::new($false)
+  )
+}
+
+Write-Output 'Built the full homepage and four standalone section pages.'

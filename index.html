@@ -1,0 +1,4323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8F0E5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Solar Nails">
+  <meta name="description" content="Solar Nails &amp; Lounge in Camarillo, California. Manicures, pedicures, nail enhancements, waxing, and beauty services.">
+  <title>Solar Nails &amp; Lounge | Camarillo, CA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Forum&amp;family=Jost:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      background: #ddcbb0;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      min-height: 72px;
+      padding: 6px clamp(18px, 5vw, 76px);
+      border-bottom: 1px solid rgba(96, 75, 52, 0.12);
+      background: rgba(255, 253, 249, 0.94);
+      box-shadow: 0 8px 28px rgba(68, 32, 36, 0.08);
+      backdrop-filter: blur(16px);
+    }
+
+    .site-brand {
+      display: inline-flex;
+      align-items: center;
+      flex: 0 0 auto;
+    }
+
+    .site-brand img {
+      display: block;
+      width: 154px;
+      height: 56px;
+      object-fit: contain;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(15px, 2.2vw, 34px);
+      font: 500 0.82rem/1 'Jost', sans-serif;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .site-nav a {
+      color: #604b34;
+      text-decoration: none;
+      transition: opacity 180ms ease;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      opacity: 0.62;
+    }
+
+    .site-nav .site-call {
+      padding: 12px 18px;
+      border-radius: 999px;
+      color: #ffffff;
+      background: #604b34;
+    }
+
+    .site-footer {
+      padding: 24px;
+      color: #f8f0e5;
+      background: #604b34;
+      text-align: center;
+      font: 400 0.9rem/1.6 'Jost', sans-serif;
+    }
+
+    .site-footer a {
+      color: inherit;
+    }
+
+    .mobile-page-menu,
+    .app-nav {
+      display: none;
+    }
+
+    @media (max-width: 820px) {
+      html {
+        scroll-padding-top: 72px;
+      }
+
+      body {
+        min-height: 100svh;
+        padding-bottom: calc(78px + env(safe-area-inset-bottom));
+        background: #f8f0e5;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .site-header {
+        position: sticky;
+        min-height: 64px;
+        flex-direction: row;
+        gap: 12px;
+        padding: calc(7px + env(safe-area-inset-top)) 16px 7px;
+        border-bottom-color: rgba(96, 75, 52, 0.1);
+        background: rgba(248, 240, 229, 0.94);
+        box-shadow: 0 8px 30px rgba(96, 75, 52, 0.1);
+      }
+
+      .site-brand img {
+        width: 124px;
+        height: 48px;
+      }
+
+      .site-nav {
+        display: none;
+      }
+
+      .mobile-page-menu {
+        position: fixed;
+        top: calc(10px + env(safe-area-inset-top));
+        right: 16px;
+        z-index: 4000;
+        display: block;
+      }
+
+      .mobile-page-menu summary {
+        position: relative;
+        z-index: 2;
+        width: 44px;
+        height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border-radius: 50%;
+        color: #ffffff;
+        background: #604b34;
+        box-shadow: 0 9px 22px rgba(96, 75, 52, 0.2);
+        cursor: pointer;
+        list-style: none;
+      }
+
+      .mobile-page-menu summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .hamburger-icon,
+      .hamburger-icon::before,
+      .hamburger-icon::after {
+        width: 19px;
+        height: 2px;
+        display: block;
+        border-radius: 999px;
+        background: currentColor;
+        transition: transform 0.22s ease, opacity 0.22s ease;
+      }
+
+      .hamburger-icon {
+        position: relative;
+      }
+
+      .hamburger-icon::before,
+      .hamburger-icon::after {
+        content: "";
+        position: absolute;
+        left: 0;
+      }
+
+      .hamburger-icon::before { top: -6px; }
+      .hamburger-icon::after { top: 6px; }
+
+      .mobile-page-menu[open] .hamburger-icon {
+        background: transparent;
+      }
+
+      .mobile-page-menu[open] .hamburger-icon::before {
+        top: 0;
+        transform: rotate(45deg);
+      }
+
+      .mobile-page-menu[open] .hamburger-icon::after {
+        top: 0;
+        transform: rotate(-45deg);
+      }
+
+      .mobile-menu-panel {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        width: 100%;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        padding: calc(84px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+        border: 0;
+        border-radius: 0;
+        background:
+          radial-gradient(circle at 100% 0%, rgba(197, 166, 126, 0.35), transparent 34%),
+          linear-gradient(155deg, #f8f0e5, #eadeca);
+        box-shadow: none;
+        backdrop-filter: blur(18px);
+        overflow-y: auto;
+        animation: mobileMenuIn 0.24s ease both;
+      }
+
+      @keyframes mobileMenuIn {
+        from { opacity: 0; transform: translateY(-12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .mobile-menu-panel > span {
+        display: block;
+        padding: 8px 8px 18px;
+        color: #785a36;
+        font: 700 10px/1 "Jost", sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .mobile-menu-links {
+        display: grid;
+        gap: 8px;
+      }
+
+      .mobile-menu-links a {
+        min-height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 16px;
+        border: 1px solid rgba(96, 75, 52, 0.1);
+        border-radius: 18px;
+        color: #3e3225;
+        background: rgba(248, 240, 229, 0.5);
+        font: 600 16px/1 "Jost", sans-serif;
+        text-decoration: none;
+      }
+
+      .mobile-menu-links a::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-top: 1.5px solid currentColor;
+        border-right: 1.5px solid currentColor;
+        color: #c5a67e;
+        transform: rotate(45deg);
+      }
+
+      .mobile-menu-links a:hover,
+      .mobile-menu-links a:focus-visible {
+        color: #ffffff;
+        background: #604b34;
+      }
+
+      .mobile-menu-call {
+        min-height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: auto;
+        border-radius: 18px;
+        color: #ffffff;
+        background: #604b34;
+        font: 700 12px/1 "Jost", sans-serif;
+        letter-spacing: 0.1em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      .mobile-page-menu[open] + .app-nav {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      body:has(.mobile-page-menu[open]) {
+        overflow: hidden;
+      }
+
+      .app-nav {
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: calc(8px + env(safe-area-inset-bottom));
+        z-index: 2000;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        min-height: 66px;
+        padding: 6px;
+        border: 1px solid rgba(96, 75, 52, 0.12);
+        border-radius: 24px;
+        background: rgba(248, 240, 229, 0.95);
+        box-shadow: 0 14px 40px rgba(62, 50, 37, 0.2);
+        backdrop-filter: blur(18px);
+      }
+
+      .app-nav a {
+        min-width: 0;
+        min-height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 4px;
+        border-radius: 18px;
+        color: #786e62;
+        font: 600 9px/1 "Jost", sans-serif;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+      }
+
+      .app-nav svg {
+        width: 21px;
+        height: 21px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.8;
+      }
+
+      body[data-page="home"] .app-nav a[data-page="home"],
+      body[data-page="about"] .app-nav a[data-page="about"],
+      body[data-page="services"] .app-nav a[data-page="services"],
+      body[data-page="reviews"] .app-nav a[data-page="reviews"],
+      body[data-page="contact"] .app-nav a[data-page="contact"] {
+        color: #ffffff;
+        background: #604b34;
+      }
+
+      .site-footer {
+        padding: 24px 20px calc(28px + env(safe-area-inset-bottom));
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <a class="site-brand" href="index.html#home" aria-label="Solar Nails &amp; Lounge home">
+      <img src="images/solar remove background.png" alt="Solar Nails &amp; Lounge">
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html#home">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="contact.html">Contact</a>
+      <a class="site-call" href="tel:+18053841122">Call Now</a>
+    </nav>
+  </header>
+  <details class="mobile-page-menu">
+      <summary aria-label="Open page menu"><span class="hamburger-icon" aria-hidden="true"></span></summary>
+      <div class="mobile-menu-panel">
+        <span>Explore</span>
+        <nav class="mobile-menu-links" aria-label="Mobile page menu">
+          <a href="index.html#home">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="reviews.html">Reviews</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <a class="mobile-menu-call" href="tel:+18053841122">Call Now</a>
+      </div>
+  </details>
+  <nav class="app-nav" aria-label="Mobile app navigation">
+    <a href="index.html#home" data-page="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+    <a href="about.html" data-page="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><span>About</span></a>
+    <a href="services.html" data-page="services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="7" cy="5" r="1"/><circle cx="16" cy="12" r="1"/><circle cx="10" cy="19" r="1"/></svg><span>Services</span></a>
+    <a href="reviews.html" data-page="reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Reviews</span></a>
+    <a href="contact.html" data-page="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg><span>Contact</span></a>
+  </nav>
+  <main>
+<section class="vip-hero" id="home">
+  <div class="vip-bg">
+    <span class="vip-light vip-light-1"></span>
+    <span class="vip-light vip-light-2"></span>
+    <span class="vip-line vip-line-1"></span>
+    <span class="vip-line vip-line-2"></span>
+  </div>
+
+  <div class="vip-slider">
+    <!-- Slide 1 -->
+    <article class="vip-slide is-active">
+      <div class="vip-slide-inner">
+        <div class="vip-content">
+          <div class="vip-label">
+            <span></span>
+            Solar Nails &amp; Lounge
+          </div>
+
+          <h1>Elegant Nails For Your Soft Beauty</h1>
+
+          <p>
+            Welcome to Solar Nails &amp; Lounge, a feminine and modern nail salon in Camarillo, CA,
+            where beauty, relaxation, and thoughtful care come together.
+          </p>
+
+          <div class="vip-actions">
+            <a href="tel:+18053841122" class="vip-btn vip-btn-main">Call Now</a>
+            <a href="#service-categories" class="vip-btn vip-btn-light">View Services</a>
+          </div>
+
+          <div class="vip-info">
+            <div>
+              <small>Location</small>
+              <strong>2125 Pickwick Dr, Camarillo, CA 93010</strong>
+            </div>
+
+            <div>
+              <small>Phone</small>
+              <strong>(805) 384-1122</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="vip-visual">
+          <div class="vip-frame">
+            <img src="https://vipnailsllc.com/wp-content/uploads/2026/07/female-models-photo-album-full-gorgeous-beauty-moments-from-all-world-scaled.jpg" alt="Solar Nails &amp; Lounge manicure service">
+
+            <div class="vip-frame-caption">
+              <span>Premium Care</span>
+              <strong>Luxury Nail Experience</strong>
+            </div>
+          </div>
+
+          <a href="#service-categories" class="vip-scroll" aria-label="Scroll to services">
+            <span class="vip-scroll-icon">
+              <i></i>
+            </span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Slide 2 -->
+    <article class="vip-slide">
+      <div class="vip-slide-inner">
+        <div class="vip-content">
+          <div class="vip-label">
+            <span></span>
+            Relax • Refresh • Glow
+          </div>
+
+          <h1>Modern Nail Care With A Feminine Touch</h1>
+
+          <p>
+            Enjoy clean manicures, relaxing pedicures, and beautiful nail finishes
+            in a calm salon atmosphere made for your self-care moments.
+          </p>
+
+          <div class="vip-actions">
+            <a href="tel:+18053841122" class="vip-btn vip-btn-main">Call Now</a>
+            <a href="#contact" class="vip-btn vip-btn-light">Contact Us</a>
+          </div>
+
+          <div class="vip-info">
+            <div>
+              <small>Salon</small>
+              <strong>Solar Nails &amp; Lounge</strong>
+            </div>
+
+            <div>
+              <small>Style</small>
+              <strong>Feminine, Modern & Clean</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="vip-visual">
+          <div class="vip-frame">
+            <img src="https://vipnailsllc.com/wp-content/uploads/2026/07/white-nails-with-gold-earrings-ai-icon-scaled.jpg" alt="Solar Nails &amp; Lounge relaxing nail salon service">
+
+            <div class="vip-frame-caption">
+              <span>Soft Glow</span>
+              <strong>Relaxing Beauty Moment</strong>
+            </div>
+          </div>
+
+          <a href="#services" class="vip-scroll" aria-label="Scroll to services">
+            <span class="vip-scroll-icon">
+              <i></i>
+            </span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Slide 3 -->
+    <article class="vip-slide">
+      <div class="vip-slide-inner">
+        <div class="vip-content">
+          <div class="vip-label">
+            <span></span>
+            Designed For Your Beauty
+          </div>
+
+          <h1>Where Every Detail Feels Special</h1>
+
+          <p>
+            From elegant nail colors to graceful nail art, Solar Nails &amp; Lounge brings
+            you a polished beauty experience with careful details and refined style.
+          </p>
+
+          <div class="vip-actions">
+            <a href="tel:+18053841122" class="vip-btn vip-btn-main">Call Now</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Solar+Nails+%26+Lounge+2125+Pickwick+Dr+Camarillo+CA+93010" target="_blank" rel="noopener" class="vip-btn vip-btn-light">
+              Get Direction
+            </a>
+          </div>
+
+          <div class="vip-info">
+            <div>
+              <small>Address</small>
+              <strong>2125 Pickwick Dr, Camarillo, CA 93010</strong>
+            </div>
+
+            <div>
+              <small>Book By Phone</small>
+              <strong>(805) 384-1122</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="vip-visual">
+          <div class="vip-frame">
+            <img src="https://vipnailsllc.com/wp-content/uploads/2026/07/close-up-beautician-brushing-female-clients-nails-manicure-process-beauty-salon-scaled.jpg" alt="Solar Nails &amp; Lounge nail art salon">
+
+            <div class="vip-frame-caption">
+              <span>Fresh Look</span>
+              <strong>Confidence In Every Detail</strong>
+            </div>
+          </div>
+
+          <a href="#services" class="vip-scroll" aria-label="Scroll to services">
+            <span class="vip-scroll-icon">
+              <i></i>
+            </span>
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="vip-pagination" aria-label="Slider pagination">
+    <button class="vip-dot is-active" aria-label="Go to slide 1"></button>
+    <button class="vip-dot" aria-label="Go to slide 2"></button>
+    <button class="vip-dot" aria-label="Go to slide 3"></button>
+  </div>
+</section>
+
+<style>
+  :root {
+    --vip-wine: #604b34;
+    --vip-cream: #c5a67e;
+    --vip-soft: #ddcbb0;
+    --vip-white: #f8f0e5;
+    --vip-dark: #3e3225;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .vip-hero {
+    position: relative;
+    width: 100%;
+    min-height: 780px;
+    overflow: hidden;
+    font-family: "Jost", sans-serif;
+    color: var(--vip-wine);
+    background:
+      radial-gradient(circle at 10% 12%, rgba(96, 75, 52, 0.18), transparent 28%),
+      radial-gradient(circle at 90% 12%, rgba(96, 75, 52, 0.1), transparent 26%),
+      linear-gradient(135deg, var(--vip-cream), #eadeca 55%, #d1b996);
+    isolation: isolate;
+  }
+
+  .vip-hero::before {
+    content: "";
+    position: absolute;
+    inset: 26px;
+    border: 1px solid rgba(96, 75, 52, 0.13);
+    border-radius: 36px;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .vip-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .vip-light {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    background: rgba(96, 75, 52, 0.09);
+    filter: blur(2px);
+    animation: vipFloatLight 9s ease-in-out infinite alternate;
+  }
+
+  .vip-light-1 {
+    width: 360px;
+    height: 360px;
+    left: -150px;
+    top: 80px;
+  }
+
+  .vip-light-2 {
+    width: 280px;
+    height: 280px;
+    right: -100px;
+    bottom: 80px;
+    animation-delay: 1.5s;
+  }
+
+  .vip-line {
+    position: absolute;
+    display: block;
+    width: 1px;
+    background: rgba(96, 75, 52, 0.12);
+    transform: rotate(-18deg);
+  }
+
+  .vip-line-1 {
+    height: 240px;
+    top: 90px;
+    right: 18%;
+  }
+
+  .vip-line-2 {
+    height: 170px;
+    bottom: 110px;
+    left: 9%;
+  }
+
+  @keyframes vipFloatLight {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    to {
+      transform: translate3d(28px, -24px, 0) scale(1.08);
+    }
+  }
+
+  .vip-slider {
+    position: relative;
+    width: min(1240px, 90%);
+    min-height: 720px;
+    margin: 0 auto;
+    z-index: 2;
+  }
+
+  .vip-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(36px);
+    transition: opacity 0.75s ease, visibility 0.75s ease, transform 0.75s ease;
+  }
+
+  .vip-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+    z-index: 2;
+  }
+
+  .vip-slide-inner {
+    min-height: 720px;
+    display: grid;
+    grid-template-columns: 1.02fr 0.98fr;
+    align-items: center;
+    gap: 64px;
+    padding: 84px 0 92px;
+  }
+
+  .vip-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--vip-wine);
+    animation: vipTextUp 0.85s ease both;
+  }
+
+  .vip-label span {
+    width: 42px;
+    height: 1px;
+    background: var(--vip-wine);
+  }
+
+  .vip-content h1 {
+    max-width: 680px;
+    margin: 0;
+    font-family: "Forum", serif;
+    font-size: clamp(54px, 7vw, 98px);
+    line-height: 0.94;
+    font-weight: 400;
+    letter-spacing: -0.05em;
+    color: var(--vip-wine);
+    animation: vipTextUp 0.85s ease 0.1s both;
+  }
+
+  .vip-content p {
+    max-width: 570px;
+    margin: 28px 0 0;
+    color: rgba(96, 75, 52, 0.78);
+    font-size: 17px;
+    line-height: 1.85;
+    animation: vipTextUp 0.85s ease 0.18s both;
+  }
+
+  .vip-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 36px;
+    animation: vipTextUp 0.85s ease 0.26s both;
+  }
+
+  .vip-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 152px;
+    min-height: 52px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    overflow: hidden;
+    transition: 0.35s ease;
+  }
+
+  .vip-btn-main {
+    background: var(--vip-wine);
+    color: #ffffff;
+    box-shadow: 0 18px 45px rgba(96, 75, 52, 0.28);
+  }
+
+  .vip-btn-main::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -90px;
+    width: 70px;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
+    transform: skewX(-22deg);
+    transition: left 0.6s ease;
+  }
+
+  .vip-btn-main:hover::after {
+    left: 135%;
+  }
+
+  .vip-btn-light {
+    color: var(--vip-wine);
+    border: 1px solid rgba(96, 75, 52, 0.28);
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(14px);
+  }
+
+  .vip-btn:hover {
+    transform: translateY(-4px);
+  }
+
+  .vip-btn-light:hover {
+    color: #ffffff;
+    background: var(--vip-wine);
+  }
+
+  .vip-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 660px;
+    margin-top: 48px;
+    animation: vipTextUp 0.85s ease 0.34s both;
+  }
+
+  .vip-info div {
+    position: relative;
+    padding: 18px 20px;
+    border: 1px solid rgba(96, 75, 52, 0.12);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(14px);
+    overflow: hidden;
+  }
+
+  .vip-info div::after {
+    content: "";
+    position: absolute;
+    width: 72px;
+    height: 72px;
+    top: -26px;
+    right: -26px;
+    border-radius: 50%;
+    background: rgba(96, 75, 52, 0.08);
+  }
+
+  .vip-info small {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(96, 75, 52, 0.6);
+  }
+
+  .vip-info strong {
+    display: block;
+    color: var(--vip-wine);
+    font-size: 15px;
+    line-height: 1.45;
+    font-weight: 500;
+  }
+
+  .vip-visual {
+    position: relative;
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 64px;
+    animation: vipPhotoIn 0.95s ease 0.14s both;
+  }
+
+  .vip-visual::before {
+    content: "";
+    position: absolute;
+    width: 82%;
+    height: 76%;
+    border: 1px solid rgba(96, 75, 52, 0.16);
+    border-radius: 44% 56% 58% 42% / 48% 42% 58% 52%;
+    animation: vipMorph 8s ease-in-out infinite alternate;
+  }
+
+  .vip-visual::after {
+    content: "SOLAR";
+    position: absolute;
+    top: 52px;
+    right: -4px;
+    z-index: -1;
+    font-family: "Forum", serif;
+    font-size: clamp(88px, 10vw, 150px);
+    line-height: 1;
+    letter-spacing: -0.08em;
+    color: rgba(96, 75, 52, 0.065);
+  }
+
+  .vip-frame {
+    position: relative;
+    width: min(455px, 84vw);
+    height: 560px;
+    border-radius: 240px 240px 34px 34px;
+    overflow: hidden;
+    box-shadow: 0 35px 82px rgba(96, 75, 52, 0.24);
+    z-index: 2;
+  }
+
+  .vip-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background:
+      linear-gradient(to bottom, transparent 42%, rgba(96, 75, 52, 0.58)),
+      radial-gradient(circle at top, rgba(255, 255, 255, 0.34), transparent 36%);
+  }
+
+  .vip-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.08);
+    transition: transform 5s ease;
+  }
+
+  .vip-slide.is-active .vip-frame img {
+    transform: scale(1);
+  }
+
+  .vip-frame-caption {
+    position: absolute;
+    left: 26px;
+    right: 26px;
+    bottom: 28px;
+    z-index: 3;
+    padding: 18px 20px;
+    border: 1px solid rgba(225, 219, 207, 0.28);
+    border-radius: 22px;
+    background: rgba(96, 75, 52, 0.54);
+    backdrop-filter: blur(16px);
+    color: var(--vip-cream);
+  }
+
+  .vip-frame-caption span {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.82;
+  }
+
+  .vip-frame-caption strong {
+    display: block;
+    font-family: "Forum", serif;
+    font-size: 27px;
+    line-height: 1.05;
+    font-weight: 400;
+  }
+
+  .vip-scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transform: translateX(-50%);
+  }
+
+  .vip-scroll-icon {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(96, 75, 52, 0.34);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.36);
+    box-shadow: 0 12px 28px rgba(96, 75, 52, 0.14);
+    backdrop-filter: blur(10px);
+    animation: vipScrollCircle 1.8s ease-in-out infinite;
+  }
+
+  .vip-scroll-icon i {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid var(--vip-wine);
+    border-bottom: 2px solid var(--vip-wine);
+    transform: translate(-50%, -50%) rotate(45deg);
+    animation: vipArrowDown 1.6s ease-in-out infinite;
+  }
+
+  .vip-scroll-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -24px;
+    width: 1px;
+    height: 18px;
+    background: linear-gradient(to bottom, rgba(96, 75, 52, 0.55), transparent);
+    transform: translateX(-50%);
+  }
+
+  .vip-pagination {
+    position: absolute;
+    left: 50%;
+    bottom: 42px;
+    z-index: 8;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid rgba(96, 75, 52, 0.14);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.32);
+    backdrop-filter: blur(16px);
+    transform: translateX(-50%);
+  }
+
+  .vip-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(96, 75, 52, 0.32);
+    cursor: pointer;
+    transition: 0.35s ease;
+  }
+
+  .vip-dot.is-active {
+    width: 34px;
+    background: var(--vip-wine);
+  }
+
+  @keyframes vipTextUp {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes vipPhotoIn {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.96);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes vipMorph {
+    from {
+      border-radius: 44% 56% 58% 42% / 48% 42% 58% 52%;
+      transform: rotate(0deg);
+    }
+
+    to {
+      border-radius: 58% 42% 44% 56% / 44% 56% 44% 56%;
+      transform: rotate(8deg);
+    }
+  }
+
+  @keyframes vipScrollCircle {
+    0%, 100% {
+      transform: translateY(0);
+      box-shadow: 0 12px 28px rgba(96, 75, 52, 0.14);
+    }
+
+    50% {
+      transform: translateY(8px);
+      box-shadow: 0 18px 34px rgba(96, 75, 52, 0.2);
+    }
+  }
+
+  @keyframes vipArrowDown {
+    0%, 100% {
+      transform: translate(-50%, -55%) rotate(45deg);
+      opacity: 0.55;
+    }
+
+    50% {
+      transform: translate(-50%, -25%) rotate(45deg);
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 991px) {
+    .vip-hero {
+      min-height: auto;
+    }
+
+    .vip-hero::before {
+      inset: 14px;
+      border-radius: 26px;
+    }
+
+    .vip-slider {
+      width: min(92%, 720px);
+      min-height: 1100px;
+    }
+
+    .vip-slide-inner {
+      min-height: 1100px;
+      grid-template-columns: 1fr;
+      align-content: start;
+      gap: 34px;
+      padding: 58px 0 130px;
+      text-align: center;
+    }
+
+    .vip-label {
+      justify-content: center;
+    }
+
+    .vip-label span {
+      width: 32px;
+    }
+
+    .vip-content p {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .vip-actions {
+      justify-content: center;
+    }
+
+    .vip-info {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .vip-visual {
+      min-height: 620px;
+      padding-bottom: 112px;
+    }
+
+    .vip-frame {
+      height: 520px;
+    }
+
+    .vip-scroll {
+      bottom: 28px;
+    }
+
+    .vip-pagination {
+      bottom: 34px;
+    }
+  }
+
+  @media (max-width: 575px) {
+    .vip-hero {
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(96, 75, 52, 0.16), transparent 30%),
+        linear-gradient(160deg, var(--vip-cream), #eadeca 58%, #d1b996);
+    }
+
+    .vip-hero::before {
+      inset: 10px;
+      border-radius: 22px;
+    }
+
+    .vip-slider {
+      width: 88%;
+      min-height: 1140px;
+    }
+
+    .vip-slide {
+      transform: translateX(24px);
+    }
+
+    .vip-slide-inner {
+      min-height: 1140px;
+      gap: 24px;
+      padding: 46px 0 96px;
+    }
+
+    .vip-label {
+      width: 100%;
+      gap: 9px;
+      margin-bottom: 14px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+    }
+
+    .vip-label span {
+      width: 26px;
+    }
+
+    .vip-content h1 {
+      font-size: 44px;
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+    }
+
+    .vip-content p {
+      margin-top: 20px;
+      font-size: 15.5px;
+      line-height: 1.72;
+    }
+
+    .vip-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .vip-btn {
+      width: 100%;
+      min-height: 50px;
+      font-size: 12px;
+    }
+
+    .vip-info {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .vip-info div {
+      padding: 15px 16px;
+      border-radius: 20px;
+    }
+
+    .vip-info small {
+      font-size: 10px;
+    }
+
+    .vip-info strong {
+      font-size: 14px;
+    }
+
+    .vip-visual {
+      min-height: 465px;
+      align-items: flex-start;
+      padding-bottom: 45px;
+    }
+
+    .vip-visual::before {
+      width: 88%;
+      height: 78%;
+      top: 8px;
+    }
+
+    .vip-visual::after {
+      top: 14px;
+      right: 8px;
+      font-size: 78px;
+    }
+
+    .vip-frame {
+      width: 100%;
+      height: 420px;
+      border-radius: 195px 195px 30px 30px;
+      box-shadow: 0 24px 50px rgba(96, 75, 52, 0.2);
+    }
+
+    .vip-frame-caption {
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      padding: 14px 16px;
+      border-radius: 18px;
+    }
+
+    .vip-frame-caption span {
+      font-size: 9px;
+    }
+
+    .vip-frame-caption strong {
+      font-size: 22px;
+    }
+
+    .vip-scroll {
+      display: none;
+    }
+
+    .vip-scroll-icon {
+      width: 34px;
+      height: 34px;
+    }
+
+    .vip-pagination {
+      bottom: 28px;
+      padding: 9px 13px;
+      z-index: 12;
+    }
+
+    .vip-dot {
+      width: 8px;
+      height: 8px;
+    }
+
+    .vip-dot.is-active {
+      width: 28px;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .vip-slider {
+      min-height: 1120px;
+    }
+
+    .vip-slide-inner {
+      min-height: 1120px;
+    }
+
+    .vip-content h1 {
+      font-size: 40px;
+    }
+
+    .vip-visual {
+      min-height: 440px;
+    }
+
+    .vip-frame {
+      height: 395px;
+    }
+
+    .vip-pagination {
+      bottom: 26px;
+    }
+  }
+</style>
+
+<script>
+  const vipSlides = document.querySelectorAll(".vip-slide");
+  const vipDots = document.querySelectorAll(".vip-dot");
+  const vipHero = document.querySelector(".vip-hero");
+
+  let vipCurrent = 0;
+  let vipTimer;
+  const vipDelay = 5000;
+
+  function showVipSlide(index) {
+    vipSlides.forEach((slide) => {
+      slide.classList.remove("is-active");
+    });
+
+    vipDots.forEach((dot) => {
+      dot.classList.remove("is-active");
+    });
+
+    vipCurrent = (index + vipSlides.length) % vipSlides.length;
+
+    vipSlides[vipCurrent].classList.add("is-active");
+    vipDots[vipCurrent].classList.add("is-active");
+  }
+
+  function nextVipSlide() {
+    showVipSlide(vipCurrent + 1);
+  }
+
+  function startVipAuto() {
+    vipTimer = setInterval(nextVipSlide, vipDelay);
+  }
+
+  function resetVipAuto() {
+    clearInterval(vipTimer);
+    startVipAuto();
+  }
+
+  vipDots.forEach((dot, index) => {
+    dot.addEventListener("click", () => {
+      showVipSlide(index);
+      resetVipAuto();
+    });
+  });
+
+  vipHero.addEventListener("mouseenter", () => {
+    clearInterval(vipTimer);
+  });
+
+  vipHero.addEventListener("mouseleave", () => {
+    resetVipAuto();
+  });
+
+  let vipTouchStartX = 0;
+  let vipTouchEndX = 0;
+
+  vipHero.addEventListener("touchstart", (event) => {
+    vipTouchStartX = event.changedTouches[0].screenX;
+  }, { passive: true });
+
+  vipHero.addEventListener("touchend", (event) => {
+    vipTouchEndX = event.changedTouches[0].screenX;
+
+    const vipSwipeDistance = vipTouchStartX - vipTouchEndX;
+
+    if (Math.abs(vipSwipeDistance) > 50) {
+      if (vipSwipeDistance > 0) {
+        showVipSlide(vipCurrent + 1);
+      } else {
+        showVipSlide(vipCurrent - 1);
+      }
+
+      resetVipAuto();
+    }
+  }, { passive: true });
+
+  startVipAuto();
+</script>
+
+<style>
+  /* Solar text hierarchy: dark headings, softer body copy, bronze accents. */
+  .vip-content h1,
+  .vip-info strong {
+    color: #3e3225;
+  }
+
+  .vip-content p {
+    color: #5f584f;
+  }
+
+  .vip-label,
+  .vip-info small {
+    color: #785a36;
+  }
+</style>
+
+
+<section class="vip-about" id="about">
+  <div class="vip-about-bg">
+    <span class="vip-about-orb orb-one"></span>
+    <span class="vip-about-orb orb-two"></span>
+  </div>
+
+  <div class="vip-about-container">
+    <div class="vip-about-media">
+      <div class="vip-about-frame">
+        <img 
+          src="https://vipnailsllc.com/wp-content/uploads/2026/07/arafed-woman-with-long-nails-ring-her-finger-generative-ai-scaled.jpg" 
+          alt="Solar Nails &amp; Lounge nail salon in Camarillo CA"
+        >
+      </div>
+
+      <div class="vip-about-card">
+        <span>Solar Nails &amp; Lounge</span>
+        <strong>Beauty • Care • Relaxation</strong>
+      </div>
+    </div>
+
+    <div class="vip-about-content">
+      <span class="vip-about-label">About Us</span>
+
+      <h2>Welcome To Solar Nails &amp; Lounge</h2>
+
+      <p>
+        At Solar Nails &amp; Lounge, we believe every nail service should feel relaxing,
+        beautiful, and carefully designed for you. Located in Camarillo, CA,
+        our salon offers a feminine and modern atmosphere where you can enjoy
+        quality nail care, elegant finishes, and thoughtful service.
+      </p>
+
+      <p>
+        Whether you are looking for a fresh manicure, a relaxing pedicure, or a
+        polished new look, our goal is to help you feel confident, refreshed,
+        and beautifully cared for from the moment you walk in.
+      </p>
+
+      <div class="vip-about-details">
+        <div class="vip-detail-box">
+          <span>Address</span>
+          <strong>2125 Pickwick Dr, Camarillo, CA 93010</strong>
+        </div>
+
+        <div class="vip-detail-box">
+          <span>Phone</span>
+          <strong>
+            <a href="tel:+18053841122">(805) 384-1122</a>
+          </strong>
+        </div>
+      </div>
+
+      <div class="vip-hours">
+        <div class="vip-hours-head">
+          <span>Business Hours</span>
+          <h3>Visit Us Today</h3>
+        </div>
+
+        <ul>
+          <li>
+            <span>Mon - Sat</span>
+            <strong>9:00 AM - 7:00 PM</strong>
+          </li>
+          <li>
+            <span>Sun</span>
+            <strong>Closed</strong>
+          </li>
+        </ul>
+      </div>
+
+      <div class="vip-about-actions">
+        <a href="tel:+18053841122" class="vip-about-btn main">Call Now</a>
+        <a 
+          href="https://www.google.com/maps/search/?api=1&amp;query=Solar+Nails+%26+Lounge+2125+Pickwick+Dr+Camarillo+CA+93010" 
+          target="_blank" 
+          rel="noopener"
+          class="vip-about-btn light"
+        >
+          Get Direction
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vip-about {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 110px 0;
+    font-family: "Jost", sans-serif;
+    color: #604b34;
+    background:
+      radial-gradient(circle at 12% 12%, rgba(96, 75, 52, 0.12), transparent 28%),
+      linear-gradient(135deg, #ddcbb0 0%, #c5a67e 100%);
+  }
+
+  .vip-about-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .vip-about-orb {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    background: rgba(96, 75, 52, 0.08);
+    animation: vipAboutFloat 8s ease-in-out infinite alternate;
+  }
+
+  .orb-one {
+    width: 300px;
+    height: 300px;
+    left: -120px;
+    top: 80px;
+  }
+
+  .orb-two {
+    width: 220px;
+    height: 220px;
+    right: -80px;
+    bottom: 90px;
+    animation-delay: 1.5s;
+  }
+
+  @keyframes vipAboutFloat {
+    from {
+      transform: translateY(0) scale(1);
+    }
+
+    to {
+      transform: translateY(-24px) scale(1.08);
+    }
+  }
+
+  .vip-about-container {
+    position: relative;
+    z-index: 2;
+    width: min(1200px, 90%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    align-items: center;
+    gap: 70px;
+  }
+
+  .vip-about-media {
+    position: relative;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .vip-about-media::before {
+    content: "";
+    position: absolute;
+    width: 88%;
+    height: 88%;
+    border: 1px solid rgba(96, 75, 52, 0.16);
+    border-radius: 48% 52% 58% 42% / 46% 42% 58% 54%;
+    animation: vipAboutMorph 7s ease-in-out infinite alternate;
+  }
+
+  @keyframes vipAboutMorph {
+    from {
+      border-radius: 48% 52% 58% 42% / 46% 42% 58% 54%;
+      transform: rotate(0deg);
+    }
+
+    to {
+      border-radius: 58% 42% 46% 54% / 52% 58% 42% 48%;
+      transform: rotate(7deg);
+    }
+  }
+
+  .vip-about-frame {
+    position: relative;
+    z-index: 2;
+    width: min(430px, 84vw);
+    height: 540px;
+    border-radius: 230px 230px 34px 34px;
+    overflow: hidden;
+    box-shadow: 0 34px 72px rgba(96, 75, 52, 0.22);
+  }
+
+  .vip-about-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, transparent 46%, rgba(96, 75, 52, 0.48)),
+      radial-gradient(circle at top, rgba(255, 255, 255, 0.28), transparent 36%);
+  }
+
+  .vip-about-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .vip-about-card {
+    position: absolute;
+    right: 0;
+    bottom: 65px;
+    z-index: 4;
+    width: 230px;
+    padding: 22px;
+    border-radius: 26px;
+    color: #f8f0e5;
+    background: rgba(96, 75, 52, 0.94);
+    box-shadow: 0 22px 45px rgba(96, 75, 52, 0.22);
+    animation: vipAboutCardFloat 4s ease-in-out infinite;
+  }
+
+  @keyframes vipAboutCardFloat {
+    0%, 100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  .vip-about-card span {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.78;
+  }
+
+  .vip-about-card strong {
+    display: block;
+    font-family: "Forum", serif;
+    font-size: 28px;
+    line-height: 1.05;
+    font-weight: 400;
+  }
+
+  .vip-about-content {
+    position: relative;
+  }
+
+  .vip-about-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #604b34;
+  }
+
+  .vip-about-label::before {
+    content: "";
+    width: 44px;
+    height: 1px;
+    background: #604b34;
+  }
+
+  .vip-about-content h2 {
+    max-width: 640px;
+    margin: 0;
+    font-family: "Forum", serif;
+    font-size: clamp(46px, 6vw, 78px);
+    line-height: 0.98;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    color: #604b34;
+  }
+
+  .vip-about-content p {
+    max-width: 650px;
+    margin: 24px 0 0;
+    font-size: 16.5px;
+    line-height: 1.85;
+    color: rgba(96, 75, 52, 0.78);
+  }
+
+  .vip-about-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 34px;
+  }
+
+  .vip-detail-box {
+    padding: 18px 20px;
+    border: 1px solid rgba(96, 75, 52, 0.13);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(14px);
+  }
+
+  .vip-detail-box span {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(96, 75, 52, 0.62);
+  }
+
+  .vip-detail-box strong,
+  .vip-detail-box a {
+    color: #604b34;
+    font-size: 15px;
+    line-height: 1.45;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .vip-hours {
+    margin-top: 24px;
+    padding: 24px;
+    border-radius: 28px;
+    background: rgba(96, 75, 52, 0.94);
+    color: #f8f0e5;
+    box-shadow: 0 22px 50px rgba(96, 75, 52, 0.18);
+  }
+
+  .vip-hours-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(225, 219, 207, 0.22);
+  }
+
+  .vip-hours-head span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  .vip-hours-head h3 {
+    margin: 0;
+    font-family: "Forum", serif;
+    font-size: 32px;
+    line-height: 1;
+    font-weight: 400;
+  }
+
+  .vip-hours ul {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+  }
+
+  .vip-hours li {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(225, 219, 207, 0.15);
+  }
+
+  .vip-hours li:last-child {
+    border-bottom: 0;
+  }
+
+  .vip-hours li span {
+    font-size: 14px;
+    color: rgba(225, 219, 207, 0.78);
+  }
+
+  .vip-hours li strong {
+    font-size: 14px;
+    font-weight: 500;
+    text-align: right;
+    color: #f8f0e5;
+  }
+
+  .vip-about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+  }
+
+  .vip-about-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px;
+    min-height: 52px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: 0.35s ease;
+  }
+
+  .vip-about-btn.main {
+    color: #ffffff;
+    background: #604b34;
+    box-shadow: 0 16px 36px rgba(96, 75, 52, 0.22);
+  }
+
+  .vip-about-btn.light {
+    color: #604b34;
+    border: 1px solid rgba(96, 75, 52, 0.26);
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .vip-about-btn:hover {
+    transform: translateY(-4px);
+  }
+
+  .vip-about-btn.light:hover {
+    color: #ffffff;
+    background: #604b34;
+  }
+
+  @media (max-width: 991px) {
+    .vip-about {
+      padding: 82px 0;
+    }
+
+    .vip-about-container {
+      grid-template-columns: 1fr;
+      gap: 46px;
+      text-align: center;
+    }
+
+    .vip-about-media {
+      min-height: 520px;
+      order: 2;
+    }
+
+    .vip-about-content {
+      order: 1;
+    }
+
+    .vip-about-label {
+      justify-content: center;
+    }
+
+    .vip-about-content p {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .vip-about-details {
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .vip-about-actions {
+      justify-content: center;
+    }
+
+    .vip-about-card {
+      right: 50%;
+      transform: translateX(50%);
+      bottom: 38px;
+      animation: vipAboutCardFloatMobile 4s ease-in-out infinite;
+    }
+
+    @keyframes vipAboutCardFloatMobile {
+      0%, 100% {
+        transform: translateX(50%) translateY(0);
+      }
+
+      50% {
+        transform: translateX(50%) translateY(-12px);
+      }
+    }
+  }
+
+  @media (max-width: 575px) {
+    .vip-about {
+      padding: 64px 0;
+    }
+
+    .vip-about-container {
+      width: 88%;
+      gap: 38px;
+    }
+
+    .vip-about-content h2 {
+      font-size: 44px;
+    }
+
+    .vip-about-content p {
+      font-size: 15.5px;
+      line-height: 1.75;
+    }
+
+    .vip-about-details {
+      grid-template-columns: 1fr;
+      margin-top: 28px;
+    }
+
+    .vip-hours {
+      padding: 20px;
+      border-radius: 24px;
+      text-align: left;
+    }
+
+    .vip-hours-head {
+      display: block;
+    }
+
+    .vip-hours-head h3 {
+      margin-top: 8px;
+      font-size: 29px;
+    }
+
+    .vip-hours li {
+      align-items: flex-start;
+    }
+
+    .vip-hours li span,
+    .vip-hours li strong {
+      font-size: 13.5px;
+    }
+
+    .vip-about-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .vip-about-btn {
+      width: 100%;
+      min-height: 50px;
+    }
+
+    .vip-about-media {
+      min-height: 430px;
+    }
+
+    .vip-about-frame {
+      width: 100%;
+      height: 380px;
+      border-radius: 190px 190px 28px 28px;
+    }
+
+    .vip-about-card {
+      width: 200px;
+      padding: 18px;
+      bottom: 8px;
+    }
+
+    .vip-about-card strong {
+      font-size: 24px;
+    }
+  }
+</style>
+
+<style>
+  /* Independent text colors keep the beige palette dimensional. */
+  .vip-about-content h2,
+  .vip-detail-box strong,
+  .vip-detail-box a {
+    color: #3e3225;
+  }
+
+  .vip-about-content p {
+    color: #5f584f;
+  }
+
+  .vip-about-label,
+  .vip-detail-box span {
+    color: #785a36;
+  }
+</style>
+
+
+<section class="vip-category-section" id="service-categories">
+  <!-- Decorative Background -->
+  <div class="vip-category-bg" aria-hidden="true">
+    <span class="vip-category-orb orb-one"></span>
+    <span class="vip-category-orb orb-two"></span>
+  </div>
+
+  <div class="vip-category-container">
+    <!-- Heading -->
+    <div class="vip-category-heading">
+      <span>Explore Our Menu</span>
+
+      <h2>Solar Nails &amp; Lounge Services</h2>
+
+      <p>
+        Explore our manicure, pedicure, nail enhancement, additional, waxing,
+        and children's services.
+      </p>
+    </div>
+
+    <!-- Category Grid -->
+    <div class="vip-category-grid">
+      <!-- 01. Manicure -->
+      <a
+        href="services.html#manicure"
+        class="vip-category-card"
+        aria-label="View Manicure Services"
+        style="
+          --card-bg: url('https://vipnailsllc.com/wp-content/uploads/2026/07/manicurist-woman-choosing-manicure-color-beauty-salon-scaled.jpg');
+        "
+      >
+        <div class="vip-card-overlay"></div>
+
+        <div class="vip-category-number">01</div>
+
+        <div class="vip-category-content">
+          <span>Hands &amp; Nail Care</span>
+
+          <h3>Manicure</h3>
+
+          <p>
+            Classic, Collagen &amp; Keratin, Shellac Gel, Deluxe and Luxury
+            manicures from $20.
+          </p>
+        </div>
+
+        <div class="vip-category-arrow" aria-hidden="true">↓</div>
+      </a>
+
+      <!-- 02. Pedicures -->
+      <a
+        href="services.html#pedicures"
+        class="vip-category-card"
+        aria-label="View Pedicure Services"
+        style="
+          --card-bg: url('https://vipnailsllc.com/wp-content/uploads/2026/07/bride39s-feet-are-gently-adorned-with-petals-surrounded-by-soft-flowers-capturing-beautiful-moment-tranquility-wedding-scaled.jpg');
+        "
+      >
+        <div class="vip-card-overlay"></div>
+
+        <div class="vip-category-number">02</div>
+
+        <div class="vip-category-content">
+          <span>Relaxing Spa Care</span>
+
+          <h3>Pedicures</h3>
+
+          <p>
+            Classic Spa, Deluxe Spa, Jelly VIP, Luxury Spa and VIP Package
+            options from $30.
+          </p>
+        </div>
+
+        <div class="vip-category-arrow" aria-hidden="true">↓</div>
+      </a>
+
+      <!-- 03. Nails Enhancement -->
+      <a
+        href="services.html#nail-enhancement"
+        class="vip-category-card featured"
+        aria-label="View Nails Enhancement Services"
+        style="
+          --card-bg: url('https://vipnailsllc.com/wp-content/uploads/2026/07/missnail.jpeg');
+        "
+      >
+        <div class="vip-card-overlay"></div>
+
+        <div class="vip-category-number">03</div>
+
+        <div class="vip-category-content">
+          <span>Length &amp; Definition</span>
+
+          <h3>Nails Enhancement</h3>
+
+          <p>
+            Acrylic, White Tip, and Pink &amp; White full sets and fills,
+            starting from $40.
+          </p>
+        </div>
+
+        <div class="vip-category-arrow" aria-hidden="true">↓</div>
+      </a>
+
+      <!-- 04. Additional Services -->
+      <a
+        href="services.html#additional-services"
+        class="vip-category-card"
+        aria-label="View Additional Services"
+        style="
+          --card-bg: url('https://vipnailsllc.com/wp-content/uploads/2026/07/healthy-beautiful-manicure-manicurist-2-1-scaled.jpg');
+        "
+      >
+        <div class="vip-card-overlay"></div>
+
+        <div class="vip-category-number">04</div>
+
+        <div class="vip-category-content">
+          <span>Finishing Touches</span>
+
+          <h3>Additional Services</h3>
+
+          <p>
+            Dip powder, ombre, polish changes, French tips, designs and callus
+            treatment from $8.
+          </p>
+        </div>
+
+        <div class="vip-category-arrow" aria-hidden="true">↓</div>
+      </a>
+
+      <!-- 05. Wax -->
+      <a
+        href="services.html#wax"
+        class="vip-category-card"
+        aria-label="View Wax Services"
+        style="
+          --card-bg: url('https://vipnailsllc.com/wp-content/uploads/2026/07/sugar-paste-remove-clear-pain-master-wax-strips-beautician-hygiene-cosmetology-wellness-ba-scaled.jpg');
+        "
+      >
+        <div class="vip-card-overlay"></div>
+
+        <div class="vip-category-number">05</div>
+
+        <div class="vip-category-content">
+          <span>Smooth &amp; Clean</span>
+
+          <h3>Wax</h3>
+
+          <p>
+            Brows, face, arms, legs, bikini, chest and back waxing services
+            starting from $15.
+          </p>
+        </div>
+
+        <div class="vip-category-arrow" aria-hidden="true">↓</div>
+      </a>
+
+      <!-- 06. For Children -->
+      <a
+        href="services.html#children-services"
+        class="vip-category-card"
+        aria-label="View Services for Children Under 10"
+        style="
+          --card-bg: url('https://vipnailsllc.com/wp-content/uploads/2026/07/teenager-blonde-girl-s-face-with-multicoloured-nails-close-up-scaled.jpg');
+        "
+      >
+        <div class="vip-card-overlay"></div>
+
+        <div class="vip-category-number">06</div>
+
+        <div class="vip-category-content">
+          <span>Under 10 Years Old</span>
+
+          <h3>For Children</h3>
+
+          <p>
+            Manicure and pedicure combo, spa services, polish changes and fun
+            nail designs from $15.
+          </p>
+        </div>
+
+        <div class="vip-category-arrow" aria-hidden="true">↓</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ================================
+     GLOBAL
+  ================================= */
+
+  .vip-category-section,
+  .vip-category-section * {
+    box-sizing: border-box;
+  }
+
+  .vip-category-section {
+    position: relative;
+    width: 100%;
+    padding: 105px 0;
+    overflow: hidden;
+    color: #604b34;
+    font-family: "Jost", sans-serif;
+    background:
+      radial-gradient(
+        circle at 12% 10%,
+        rgba(96, 75, 52, 0.14),
+        transparent 28%
+      ),
+      radial-gradient(
+        circle at 88% 18%,
+        rgba(96, 75, 52, 0.08),
+        transparent 25%
+      ),
+      linear-gradient(
+        135deg,
+        #c5a67e 0%,
+        #eadeca 52%,
+        #d1b996 100%
+      );
+  }
+
+  /* ================================
+     DECORATIVE BACKGROUND
+  ================================= */
+
+  .vip-category-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .vip-category-orb {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    background: rgba(96, 75, 52, 0.08);
+    pointer-events: none;
+    animation: vipCategoryFloat 9s ease-in-out infinite alternate;
+  }
+
+  .vip-category-orb.orb-one {
+    top: 120px;
+    left: -140px;
+    width: 320px;
+    height: 320px;
+  }
+
+  .vip-category-orb.orb-two {
+    right: -110px;
+    bottom: 90px;
+    width: 260px;
+    height: 260px;
+    animation-delay: 1.6s;
+  }
+
+  @keyframes vipCategoryFloat {
+    from {
+      transform: translateY(0) scale(1);
+    }
+
+    to {
+      transform: translateY(-26px) scale(1.08);
+    }
+  }
+
+  /* ================================
+     CONTAINER
+  ================================= */
+
+  .vip-category-container {
+    position: relative;
+    z-index: 2;
+    width: min(1220px, 90%);
+    margin: 0 auto;
+  }
+
+  /* ================================
+     HEADING
+  ================================= */
+
+  .vip-category-heading {
+    max-width: 760px;
+    margin: 0 auto 42px;
+    text-align: center;
+  }
+
+  .vip-category-heading > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    color: #604b34;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .vip-category-heading > span::before,
+  .vip-category-heading > span::after {
+    content: "";
+    width: 38px;
+    height: 1px;
+    background: rgba(96, 75, 52, 0.58);
+  }
+
+  .vip-category-heading h2 {
+    margin: 0;
+    color: #604b34;
+    font-family: "Forum", serif;
+    font-size: clamp(46px, 6vw, 82px);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+
+  .vip-category-heading p {
+    max-width: 650px;
+    margin: 22px auto 0;
+    color: rgba(96, 75, 52, 0.76);
+    font-size: 16.5px;
+    font-weight: 400;
+    line-height: 1.8;
+  }
+
+  /* ================================
+     CATEGORY GRID
+  ================================= */
+
+  .vip-category-grid {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  /* ================================
+     CATEGORY CARD
+  ================================= */
+
+  .vip-category-card {
+    position: relative;
+    z-index: 1;
+    min-height: 315px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 26px;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid rgba(225, 219, 207, 0.24);
+    border-radius: 30px;
+    color: #f8f0e5;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 24px 60px rgba(96, 75, 52, 0.14);
+    transition:
+      transform 0.38s ease,
+      box-shadow 0.38s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+
+  .vip-category-card:visited,
+  .vip-category-card:hover,
+  .vip-category-card:focus,
+  .vip-category-card:active {
+    color: #f8f0e5;
+    text-decoration: none;
+  }
+
+  /* Card background image */
+  .vip-category-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    background-image: var(--card-bg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    pointer-events: none;
+    transform: scale(1.06);
+    transition:
+      transform 0.7s ease,
+      filter 0.7s ease;
+  }
+
+  /* Divider line */
+  .vip-category-card::after {
+    content: "";
+    position: absolute;
+    right: 26px;
+    bottom: 86px;
+    left: 26px;
+    z-index: 2;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      rgba(225, 219, 207, 0.42),
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  /* Dark overlay */
+  .vip-card-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(
+      180deg,
+      rgba(96, 75, 52, 0.34) 0%,
+      rgba(96, 75, 52, 0.64) 48%,
+      rgba(36, 16, 24, 0.9) 100%
+    );
+    pointer-events: none;
+  }
+
+  .vip-category-card.featured .vip-card-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(96, 75, 52, 0.42) 0%,
+      rgba(96, 75, 52, 0.74) 44%,
+      rgba(36, 16, 24, 0.94) 100%
+    );
+  }
+
+  /* Desktop hover */
+  @media (hover: hover) and (pointer: fine) {
+    .vip-category-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 34px 78px rgba(96, 75, 52, 0.24);
+    }
+
+    .vip-category-card:hover::before {
+      filter: saturate(1.08) contrast(1.05);
+      transform: scale(1.13);
+    }
+
+    .vip-category-card:hover .vip-category-arrow {
+      color: #f8f0e5;
+      background: #604b34;
+      transform: translateY(5px);
+    }
+  }
+
+  .vip-category-card:focus-visible {
+    outline: 3px solid #c5a67e;
+    outline-offset: 4px;
+  }
+
+  .vip-category-card:focus-visible {
+    outline: 3px solid rgba(96, 75, 52, 0.55);
+    outline-offset: 5px;
+  }
+
+  .vip-category-card:active {
+    transform: scale(0.985);
+  }
+
+  /* ================================
+     CARD NUMBER
+  ================================= */
+
+  .vip-category-number {
+    position: relative;
+    z-index: 3;
+    width: 46px;
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    color: #604b34;
+    background: #c5a67e;
+    font-family: "Forum", serif;
+    font-size: 20px;
+    line-height: 1;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+    pointer-events: none;
+  }
+
+  /* ================================
+     CARD CONTENT
+  ================================= */
+
+  .vip-category-content {
+    position: relative;
+    z-index: 3;
+    margin-top: 22px;
+    padding-bottom: 48px;
+    pointer-events: none;
+  }
+
+  .vip-category-content span {
+    display: block;
+    margin-bottom: 8px;
+    color: rgba(225, 219, 207, 0.78);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+
+  .vip-category-content h3 {
+    margin: 0;
+    color: #f8f0e5;
+    font-family: "Forum", serif;
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    pointer-events: none;
+  }
+
+  .vip-category-content p {
+    margin: 14px 0 0;
+    color: rgba(255, 248, 238, 0.82);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.65;
+    pointer-events: none;
+  }
+
+  /* ================================
+     CARD ARROW
+  ================================= */
+
+  .vip-category-arrow {
+    position: absolute;
+    right: 24px;
+    bottom: 22px;
+    z-index: 3;
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #604b34;
+    background: #c5a67e;
+    font-size: 20px;
+    line-height: 1;
+    pointer-events: none;
+    transition:
+      transform 0.35s ease,
+      background 0.35s ease,
+      color 0.35s ease;
+  }
+
+  /* ================================
+     TABLET
+  ================================= */
+
+  @media (max-width: 991px) {
+    .vip-category-section {
+      padding: 82px 0;
+    }
+
+    .vip-category-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vip-category-card {
+      min-height: 300px;
+    }
+  }
+
+  /* ================================
+     MOBILE
+  ================================= */
+
+  @media (max-width: 575px) {
+    .vip-category-section {
+      padding: 64px 0;
+    }
+
+    .vip-category-container {
+      width: 88%;
+    }
+
+    .vip-category-heading {
+      margin-bottom: 30px;
+    }
+
+    .vip-category-heading > span {
+      gap: 9px;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+    }
+
+    .vip-category-heading > span::before,
+    .vip-category-heading > span::after {
+      width: 28px;
+    }
+
+    .vip-category-heading h2 {
+      font-size: 43px;
+      line-height: 1;
+    }
+
+    .vip-category-heading p {
+      margin-top: 18px;
+      font-size: 15.5px;
+      line-height: 1.7;
+    }
+
+    .vip-category-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .vip-category-card {
+      min-height: 300px;
+      padding: 22px;
+      border-radius: 26px;
+    }
+
+    .vip-category-card::after {
+      right: 22px;
+      bottom: 76px;
+      left: 22px;
+    }
+
+    .vip-card-overlay {
+      background: linear-gradient(
+        180deg,
+        rgba(96, 75, 52, 0.32) 0%,
+        rgba(96, 75, 52, 0.62) 45%,
+        rgba(36, 16, 24, 0.92) 100%
+      );
+    }
+
+    .vip-category-number {
+      width: 40px;
+      height: 40px;
+      font-size: 18px;
+    }
+
+    .vip-category-content {
+      margin-top: 20px;
+      padding-bottom: 46px;
+    }
+
+    .vip-category-content h3 {
+      font-size: 32px;
+    }
+
+    .vip-category-content p {
+      font-size: 14.5px;
+      line-height: 1.62;
+    }
+
+    .vip-category-arrow {
+      right: 20px;
+      bottom: 18px;
+      width: 38px;
+      height: 38px;
+      font-size: 18px;
+    }
+  }
+
+  /* ================================
+     SMALL MOBILE
+  ================================= */
+
+  @media (max-width: 380px) {
+    .vip-category-container {
+      width: 90%;
+    }
+
+    .vip-category-heading h2 {
+      font-size: 39px;
+    }
+
+    .vip-category-card {
+      min-height: 285px;
+    }
+
+    .vip-category-content h3 {
+      font-size: 29px;
+    }
+  }
+
+  /* ================================
+     REDUCED MOTION
+  ================================= */
+
+  @media (prefers-reduced-motion: reduce) {
+    .vip-category-orb {
+      animation: none;
+    }
+
+    .vip-category-card,
+    .vip-category-card::before,
+    .vip-category-arrow {
+      transition: none;
+    }
+  }
+</style>
+
+<style>
+  /* Section headings use a richer text hierarchy than the backgrounds. */
+  .vip-category-heading h2 {
+    color: #3e3225;
+  }
+
+  .vip-category-heading p {
+    color: #5f584f;
+  }
+
+  .vip-category-heading span {
+    color: #785a36;
+  }
+</style>
+
+
+<section class="vip-review-section" id="reviews">
+  <div class="vip-review-bg">
+    <span class="vip-review-orb orb-one"></span>
+    <span class="vip-review-orb orb-two"></span>
+  </div>
+
+  <div class="vip-review-container">
+    <div class="vip-review-heading">
+      <span>Google Reviews</span>
+      <h2>What Our Clients Say</h2>
+      <p>
+        See why guests love visiting Solar Nails &amp; Lounge for relaxing nail care,
+        beautiful results, and a polished salon experience in Camarillo, CA.
+      </p>
+    </div>
+
+    <div class="vip-review-summary">
+      <div class="vip-google-mark">
+        <img src="images/google.svg" alt="" aria-hidden="true">
+      </div>
+
+      <div class="vip-summary-content">
+        <small>Rated on Google</small>
+        <div class="vip-stars" aria-label="5 star rating">
+          &#9733;&#9733;&#9733;&#9733;&#9733;
+        </div>
+        <strong>Solar Nails &amp; Lounge</strong>
+        <p>2125 Pickwick Dr, Camarillo, CA 93010</p>
+      </div>
+
+      <a 
+        href="https://www.google.com/maps/search/?api=1&amp;query=Solar+Nails+%26+Lounge+2125+Pickwick+Dr+Camarillo+CA+93010" 
+        target="_blank" 
+        rel="noopener"
+        class="vip-review-btn"
+      >
+        View On Google
+      </a>
+    </div>
+
+    <div class="vip-review-slider">
+      <div class="vip-review-track">
+        <!-- Review 1 -->
+        <article class="vip-review-card is-active">
+          <div class="vip-review-card-top">
+            <div class="vip-review-avatar">A</div>
+            <div>
+              <h3>Beautiful Results</h3>
+              <span>Google Review</span>
+            </div>
+          </div>
+
+          <div class="vip-review-stars">★★★★★</div>
+
+          <p>
+            “The salon is clean, relaxing, and the nail service feels very detailed.
+            My nails came out beautiful and elegant.”
+          </p>
+
+          <div class="vip-review-footer">
+            <strong>Happy Client</strong>
+            <small>Solar Nails &amp; Lounge</small>
+          </div>
+        </article>
+
+        <!-- Review 2 -->
+        <article class="vip-review-card">
+          <div class="vip-review-card-top">
+            <div class="vip-review-avatar">M</div>
+            <div>
+              <h3>Relaxing Experience</h3>
+              <span>Google Review</span>
+            </div>
+          </div>
+
+          <div class="vip-review-stars">★★★★★</div>
+
+          <p>
+            “A lovely place to relax and get your nails done. The atmosphere is soft,
+            feminine, and very comfortable.”
+          </p>
+
+          <div class="vip-review-footer">
+            <strong>Happy Client</strong>
+            <small>Solar Nails &amp; Lounge</small>
+          </div>
+        </article>
+
+        <!-- Review 3 -->
+        <article class="vip-review-card">
+          <div class="vip-review-card-top">
+            <div class="vip-review-avatar">S</div>
+            <div>
+              <h3>Friendly Service</h3>
+              <span>Google Review</span>
+            </div>
+          </div>
+
+          <div class="vip-review-stars">★★★★★</div>
+
+          <p>
+            “Everyone was friendly and professional. I loved the attention to detail
+            and the finished look.”
+          </p>
+
+          <div class="vip-review-footer">
+            <strong>Happy Client</strong>
+            <small>Solar Nails &amp; Lounge</small>
+          </div>
+        </article>
+
+        <!-- Review 4 -->
+        <article class="vip-review-card">
+          <div class="vip-review-card-top">
+            <div class="vip-review-avatar">L</div>
+            <div>
+              <h3>Clean & Professional</h3>
+              <span>Google Review</span>
+            </div>
+          </div>
+
+          <div class="vip-review-stars">★★★★★</div>
+
+          <p>
+            “Very clean salon with a calm environment. Perfect place for a manicure,
+            pedicure, or a fresh new nail set.”
+          </p>
+
+          <div class="vip-review-footer">
+            <strong>Happy Client</strong>
+            <small>Solar Nails &amp; Lounge</small>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="vip-review-dots" aria-label="Review pagination">
+      <button class="vip-review-dot is-active" aria-label="Review 1"></button>
+      <button class="vip-review-dot" aria-label="Review 2"></button>
+      <button class="vip-review-dot" aria-label="Review 3"></button>
+      <button class="vip-review-dot" aria-label="Review 4"></button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vip-review-section {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 105px 0;
+    font-family: "Jost", sans-serif;
+    color: #604b34;
+    background:
+      radial-gradient(circle at 12% 12%, rgba(96, 75, 52, 0.14), transparent 28%),
+      radial-gradient(circle at 88% 18%, rgba(96, 75, 52, 0.09), transparent 25%),
+      linear-gradient(135deg, #c5a67e 0%, #eadeca 52%, #d1b996 100%);
+  }
+
+  .vip-review-section::before {
+    content: "";
+    position: absolute;
+    inset: 24px;
+    border: 1px solid rgba(96, 75, 52, 0.14);
+    border-radius: 36px;
+    pointer-events: none;
+  }
+
+  .vip-review-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .vip-review-orb {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    background: rgba(96, 75, 52, 0.08);
+    animation: vipReviewFloat 9s ease-in-out infinite alternate;
+  }
+
+  .vip-review-orb.orb-one {
+    width: 320px;
+    height: 320px;
+    left: -140px;
+    top: 100px;
+  }
+
+  .vip-review-orb.orb-two {
+    width: 260px;
+    height: 260px;
+    right: -110px;
+    bottom: 100px;
+    animation-delay: 1.5s;
+  }
+
+  @keyframes vipReviewFloat {
+    from {
+      transform: translateY(0) scale(1);
+    }
+
+    to {
+      transform: translateY(-26px) scale(1.08);
+    }
+  }
+
+  .vip-review-container {
+    position: relative;
+    z-index: 2;
+    width: min(1180px, 90%);
+    margin: 0 auto;
+  }
+
+  .vip-review-heading {
+    max-width: 760px;
+    margin: 0 auto 36px;
+    text-align: center;
+  }
+
+  .vip-review-heading span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    color: #604b34;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .vip-review-heading span::before,
+  .vip-review-heading span::after {
+    content: "";
+    width: 38px;
+    height: 1px;
+    background: rgba(96, 75, 52, 0.58);
+  }
+
+  .vip-review-heading h2 {
+    margin: 0;
+    font-family: "Forum", serif;
+    font-size: clamp(46px, 6vw, 82px);
+    line-height: 0.98;
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    color: #604b34;
+  }
+
+  .vip-review-heading p {
+    max-width: 660px;
+    margin: 22px auto 0;
+    color: rgba(96, 75, 52, 0.76);
+    font-size: 16.5px;
+    line-height: 1.8;
+  }
+
+  .vip-review-summary {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 22px;
+    max-width: 1120px;
+    margin: 0 auto 34px;
+    padding: 26px 28px;
+    border: 1px solid rgba(96, 75, 52, 0.1);
+    border-radius: 30px;
+    background: rgba(234, 222, 202, 0.9);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 22px 55px rgba(96, 75, 52, 0.09);
+  }
+
+  .vip-google-mark {
+    width: 64px;
+    height: 64px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f8f0e5;
+    box-shadow: 0 14px 34px rgba(96, 75, 52, 0.12);
+  }
+
+  .vip-google-mark img {
+    display: block;
+    width: 30px;
+    height: 30px;
+  }
+
+  .vip-summary-content small {
+    display: block;
+    margin-bottom: 5px;
+    color: rgba(96, 75, 52, 0.62);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .vip-stars {
+    color: #604b34;
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    margin-bottom: 7px;
+  }
+
+  .vip-summary-content strong {
+    display: block;
+    color: #604b34;
+    font-family: "Forum", serif;
+    font-size: 30px;
+    line-height: 1;
+    font-weight: 400;
+  }
+
+  .vip-summary-content p {
+    margin: 7px 0 0;
+    color: rgba(96, 75, 52, 0.72);
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+
+  .vip-review-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 13px 22px;
+    border-radius: 999px;
+    color: #ffffff;
+    background: #604b34;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 16px 36px rgba(96, 75, 52, 0.2);
+    transition: 0.35s ease;
+    white-space: nowrap;
+  }
+
+  .vip-review-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 22px 44px rgba(96, 75, 52, 0.25);
+  }
+
+  .vip-review-slider {
+    position: relative;
+    max-width: 980px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .vip-review-track {
+    position: relative;
+    min-height: 315px;
+  }
+
+  .vip-review-card {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(36px);
+    padding: 34px;
+    border: 1px solid rgba(96, 75, 52, 0.14);
+    border-radius: 34px;
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.26));
+    backdrop-filter: blur(18px);
+    box-shadow: 0 24px 65px rgba(96, 75, 52, 0.1);
+    overflow: hidden;
+    transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.65s ease;
+  }
+
+  .vip-review-card::before {
+    content: "“";
+    position: absolute;
+    right: 34px;
+    top: 12px;
+    font-family: "Forum", serif;
+    font-size: 150px;
+    line-height: 1;
+    color: rgba(96, 75, 52, 0.08);
+  }
+
+  .vip-review-card.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+    z-index: 2;
+  }
+
+  .vip-review-card-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .vip-review-avatar {
+    width: 56px;
+    height: 56px;
+    flex: 0 0 56px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #f8f0e5;
+    background: #604b34;
+    font-family: "Forum", serif;
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .vip-review-card h3 {
+    margin: 0;
+    color: #604b34;
+    font-family: "Forum", serif;
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+  }
+
+  .vip-review-card-top span {
+    display: block;
+    margin-top: 5px;
+    color: rgba(96, 75, 52, 0.62);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .vip-review-stars {
+    position: relative;
+    z-index: 2;
+    margin-top: 24px;
+    color: #604b34;
+    font-size: 18px;
+    letter-spacing: 0.14em;
+  }
+
+  .vip-review-card p {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+    margin: 20px 0 0;
+    color: rgba(96, 75, 52, 0.78);
+    font-size: 18px;
+    line-height: 1.8;
+  }
+
+  .vip-review-footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(96, 75, 52, 0.13);
+  }
+
+  .vip-review-footer strong {
+    color: #604b34;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .vip-review-footer small {
+    color: rgba(96, 75, 52, 0.62);
+    font-size: 13px;
+  }
+
+  .vip-review-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 26px;
+  }
+
+  .vip-review-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(96, 75, 52, 0.28);
+    cursor: pointer;
+    transition: 0.35s ease;
+  }
+
+  .vip-review-dot.is-active {
+    width: 34px;
+    background: #604b34;
+  }
+
+  @media (max-width: 991px) {
+    .vip-review-section {
+      padding: 82px 0;
+    }
+
+    .vip-review-section::before {
+      inset: 14px;
+      border-radius: 28px;
+    }
+
+    .vip-review-summary {
+      grid-template-columns: auto 1fr;
+    }
+
+    .vip-review-btn {
+      grid-column: 1 / -1;
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 575px) {
+    .vip-review-section {
+      padding: 64px 0;
+    }
+
+    .vip-review-section::before {
+      inset: 10px;
+      border-radius: 22px;
+    }
+
+    .vip-review-container {
+      width: 88%;
+    }
+
+    .vip-review-heading span {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+    }
+
+    .vip-review-heading span::before,
+    .vip-review-heading span::after {
+      width: 28px;
+    }
+
+    .vip-review-heading h2 {
+      font-size: 43px;
+    }
+
+    .vip-review-heading p {
+      font-size: 15.5px;
+      line-height: 1.7;
+    }
+
+    .vip-review-summary {
+      grid-template-columns: 1fr;
+      text-align: center;
+      justify-items: center;
+      padding: 22px;
+      border-radius: 26px;
+    }
+
+    .vip-google-mark {
+      width: 58px;
+      height: 58px;
+    }
+
+    .vip-google-mark img {
+      width: 27px;
+      height: 27px;
+    }
+
+    .vip-summary-content strong {
+      font-size: 28px;
+    }
+
+    .vip-review-track {
+      min-height: 410px;
+    }
+
+    .vip-review-card {
+      padding: 24px;
+      border-radius: 28px;
+    }
+
+    .vip-review-card::before {
+      right: 18px;
+      top: 12px;
+      font-size: 110px;
+    }
+
+    .vip-review-card-top {
+      align-items: flex-start;
+    }
+
+    .vip-review-avatar {
+      width: 48px;
+      height: 48px;
+      flex-basis: 48px;
+      font-size: 24px;
+    }
+
+    .vip-review-card h3 {
+      font-size: 29px;
+    }
+
+    .vip-review-stars {
+      margin-top: 22px;
+      font-size: 16px;
+    }
+
+    .vip-review-card p {
+      font-size: 15.5px;
+      line-height: 1.75;
+    }
+
+    .vip-review-footer {
+      display: block;
+      text-align: left;
+    }
+
+    .vip-review-footer small {
+      display: block;
+      margin-top: 6px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .vip-review-container {
+      width: 90%;
+    }
+
+    .vip-review-heading h2 {
+      font-size: 39px;
+    }
+
+    .vip-review-track {
+      min-height: 450px;
+    }
+  }
+</style>
+
+<script>
+  const vipReviewCards = document.querySelectorAll(".vip-review-card");
+  const vipReviewDots = document.querySelectorAll(".vip-review-dot");
+  const vipReviewSection = document.querySelector(".vip-review-section");
+
+  let vipReviewCurrent = 0;
+  let vipReviewTimer;
+  const vipReviewDelay = 5000;
+
+  function showVipReview(index) {
+    vipReviewCards.forEach((card) => {
+      card.classList.remove("is-active");
+    });
+
+    vipReviewDots.forEach((dot) => {
+      dot.classList.remove("is-active");
+    });
+
+    vipReviewCurrent = (index + vipReviewCards.length) % vipReviewCards.length;
+
+    vipReviewCards[vipReviewCurrent].classList.add("is-active");
+    vipReviewDots[vipReviewCurrent].classList.add("is-active");
+  }
+
+  function nextVipReview() {
+    showVipReview(vipReviewCurrent + 1);
+  }
+
+  function startVipReviewAuto() {
+    vipReviewTimer = setInterval(nextVipReview, vipReviewDelay);
+  }
+
+  function resetVipReviewAuto() {
+    clearInterval(vipReviewTimer);
+    startVipReviewAuto();
+  }
+
+  vipReviewDots.forEach((dot, index) => {
+    dot.addEventListener("click", () => {
+      showVipReview(index);
+      resetVipReviewAuto();
+    });
+  });
+
+  vipReviewSection.addEventListener("mouseenter", () => {
+    clearInterval(vipReviewTimer);
+  });
+
+  vipReviewSection.addEventListener("mouseleave", () => {
+    resetVipReviewAuto();
+  });
+
+  let vipReviewTouchStartX = 0;
+  let vipReviewTouchEndX = 0;
+
+  vipReviewSection.addEventListener("touchstart", (event) => {
+    vipReviewTouchStartX = event.changedTouches[0].screenX;
+  }, { passive: true });
+
+  vipReviewSection.addEventListener("touchend", (event) => {
+    vipReviewTouchEndX = event.changedTouches[0].screenX;
+
+    const swipeDistance = vipReviewTouchStartX - vipReviewTouchEndX;
+
+    if (Math.abs(swipeDistance) > 50) {
+      if (swipeDistance > 0) {
+        showVipReview(vipReviewCurrent + 1);
+      } else {
+        showVipReview(vipReviewCurrent - 1);
+      }
+
+      resetVipReviewAuto();
+    }
+  }, { passive: true });
+
+  startVipReviewAuto();
+</script>
+
+<style>
+  /* Review copy uses distinct heading, body, muted, and accent tones. */
+  .vip-review-heading h2,
+  .vip-summary-content strong,
+  .vip-review-card h3,
+  .vip-review-footer strong {
+    color: #3e3225;
+  }
+
+  .vip-review-heading p,
+  .vip-summary-content p,
+  .vip-review-card p {
+    color: #5f584f;
+  }
+
+  .vip-review-heading span,
+  .vip-summary-content small,
+  .vip-review-stars,
+  .vip-stars {
+    color: #785a36;
+  }
+
+  .vip-review-footer small {
+    color: #786e62;
+  }
+</style>
+
+
+<section class="vip-contact-section" id="contact">
+  <div class="vip-contact-bg">
+    <span class="vip-contact-orb orb-one"></span>
+    <span class="vip-contact-orb orb-two"></span>
+    <span class="vip-contact-line line-one"></span>
+    <span class="vip-contact-line line-two"></span>
+  </div>
+
+  <div class="vip-contact-container">
+    <div class="vip-contact-heading">
+      <span>Contact Us</span>
+      <h2>Visit Solar Nails &amp; Lounge Today</h2>
+      <p>
+        Ready for a fresh manicure, relaxing pedicure, or beautiful nail design?
+        Contact Solar Nails &amp; Lounge or get directions to our salon in Camarillo, CA.
+      </p>
+    </div>
+
+    <div class="vip-contact-layout">
+      <!-- Left Info -->
+      <div class="vip-contact-info">
+        <div class="vip-contact-label">
+          <span></span>
+          Get In Touch
+        </div>
+
+        <h3>Your Beauty Moment Starts Here</h3>
+
+        <p>
+          We welcome you to enjoy a relaxing and elegant nail salon experience.
+          Call us today or visit our salon for beautiful nail care in a soft,
+          feminine, and modern atmosphere.
+        </p>
+
+        <div class="vip-contact-cards">
+          <a href="tel:+18053841122" class="vip-contact-card">
+            <div class="vip-contact-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.15 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+              </svg>
+            </div>
+            <div>
+              <small>Call Us</small>
+              <strong>(805) 384-1122</strong>
+            </div>
+          </a>
+
+          <a 
+            href="https://maps.google.com/?cid=12135291861864488612" 
+            target="_blank" 
+            rel="noopener"
+            class="vip-contact-card"
+          >
+            <div class="vip-contact-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/>
+              </svg>
+            </div>
+            <div>
+              <small>Address</small>
+              <strong>2125 Pickwick Dr, Camarillo, CA 93010</strong>
+            </div>
+          </a>
+        </div>
+
+        <div class="vip-contact-socials" aria-label="Solar Nails and Lounge social links">
+          <a
+            class="google"
+            href="https://maps.google.com/?cid=12135291861864488612"
+            target="_blank"
+            rel="noopener"
+            aria-label="View Solar Nails and Lounge on Google Maps"
+            title="Google Maps"
+          >
+            <img src="images/google.svg" alt="" aria-hidden="true">
+          </a>
+
+          <a
+            class="facebook"
+            href="https://www.facebook.com/solarnailsandlounge2125/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Follow Solar Nails and Lounge on Facebook"
+            title="Facebook"
+          >
+            <img src="images/facebook.svg" alt="" aria-hidden="true">
+          </a>
+
+          <a
+            class="instagram"
+            href="https://www.instagram.com/solarnailsandlounge/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Follow Solar Nails and Lounge on Instagram"
+            title="Instagram"
+          >
+            <img src="images/instagram.svg" alt="" aria-hidden="true">
+          </a>
+        </div>
+
+        <div class="vip-contact-actions">
+          <a href="tel:+18053841122" class="vip-contact-btn main">Call Now</a>
+          <a 
+            href="https://maps.google.com/?cid=12135291861864488612" 
+            target="_blank" 
+            rel="noopener"
+            class="vip-contact-btn light"
+          >
+            Get Direction
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Panel -->
+      <div class="vip-contact-panel">
+        <div class="vip-panel-top">
+          <div class="vip-google-circle">
+            <img src="images/google.svg" alt="" aria-hidden="true">
+          </div>
+          <div>
+            <span>Solar Nails &amp; Lounge</span>
+            <h4>Camarillo, CA</h4>
+          </div>
+        </div>
+
+        <div class="vip-hours-box">
+          <div class="vip-hours-title">
+            <small>Business Hours</small>
+            <strong>We Are Happy To Serve You</strong>
+          </div>
+
+          <ul>
+            <li>
+              <span>Mon - Sat</span>
+              <strong>9:00 AM - 7:00 PM</strong>
+            </li>
+            <li>
+              <span>Sun</span>
+              <strong>Closed</strong>
+            </li>
+          </ul>
+        </div>
+
+        <div class="vip-map-card">
+          <iframe
+            title="Solar Nails &amp; Lounge Google Map"
+            src="https://www.google.com/maps?q=Solar%20Nails%20%26%20Lounge%202125%20Pickwick%20Dr%2C%20Camarillo%2C%20CA%2093010&amp;output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vip-contact-section {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 110px 0;
+    font-family: "Jost", sans-serif;
+    color: #604b34;
+    background:
+      radial-gradient(circle at 10% 12%, rgba(96, 75, 52, 0.14), transparent 28%),
+      radial-gradient(circle at 90% 18%, rgba(96, 75, 52, 0.08), transparent 25%),
+      linear-gradient(135deg, #c5a67e 0%, #eadeca 52%, #d1b996 100%);
+  }
+
+  .vip-contact-section::before {
+    content: "";
+    position: absolute;
+    inset: 24px;
+    border: 1px solid rgba(96, 75, 52, 0.14);
+    border-radius: 36px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .vip-contact-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .vip-contact-orb {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    background: rgba(96, 75, 52, 0.08);
+    animation: vipContactFloat 9s ease-in-out infinite alternate;
+  }
+
+  .vip-contact-orb.orb-one {
+    width: 330px;
+    height: 330px;
+    left: -140px;
+    top: 110px;
+  }
+
+  .vip-contact-orb.orb-two {
+    width: 260px;
+    height: 260px;
+    right: -110px;
+    bottom: 120px;
+    animation-delay: 1.4s;
+  }
+
+  .vip-contact-line {
+    position: absolute;
+    width: 1px;
+    background: rgba(96, 75, 52, 0.12);
+    transform: rotate(-18deg);
+  }
+
+  .vip-contact-line.line-one {
+    height: 240px;
+    top: 90px;
+    right: 18%;
+  }
+
+  .vip-contact-line.line-two {
+    height: 170px;
+    bottom: 130px;
+    left: 9%;
+  }
+
+  @keyframes vipContactFloat {
+    from {
+      transform: translateY(0) scale(1);
+    }
+
+    to {
+      transform: translateY(-26px) scale(1.08);
+    }
+  }
+
+  .vip-contact-container {
+    position: relative;
+    z-index: 2;
+    width: min(1200px, 90%);
+    margin: 0 auto;
+  }
+
+  .vip-contact-heading {
+    max-width: 760px;
+    margin: 0 auto 46px;
+    text-align: center;
+  }
+
+  .vip-contact-heading span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    color: #604b34;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .vip-contact-heading span::before,
+  .vip-contact-heading span::after {
+    content: "";
+    width: 38px;
+    height: 1px;
+    background: rgba(96, 75, 52, 0.58);
+  }
+
+  .vip-contact-heading h2 {
+    margin: 0;
+    font-family: "Forum", serif;
+    font-size: clamp(46px, 6vw, 82px);
+    line-height: 0.98;
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    color: #604b34;
+  }
+
+  .vip-contact-heading p {
+    max-width: 660px;
+    margin: 22px auto 0;
+    color: rgba(96, 75, 52, 0.76);
+    font-size: 16.5px;
+    line-height: 1.8;
+  }
+
+  .vip-contact-layout {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .vip-contact-info,
+  .vip-contact-panel {
+    position: relative;
+    border: 1px solid rgba(96, 75, 52, 0.14);
+    border-radius: 34px;
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.28));
+    backdrop-filter: blur(18px);
+    box-shadow: 0 24px 65px rgba(96, 75, 52, 0.1);
+    overflow: hidden;
+  }
+
+  .vip-contact-info {
+    padding: 36px;
+  }
+
+  .vip-contact-info::before,
+  .vip-contact-panel::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    right: -80px;
+    top: -80px;
+    border-radius: 50%;
+    background: rgba(96, 75, 52, 0.08);
+  }
+
+  .vip-contact-label {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    color: #604b34;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .vip-contact-label span {
+    width: 38px;
+    height: 1px;
+    background: #604b34;
+  }
+
+  .vip-contact-info h3 {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+    margin: 0;
+    font-family: "Forum", serif;
+    font-size: clamp(38px, 4vw, 58px);
+    line-height: 0.98;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    color: #604b34;
+  }
+
+  .vip-contact-info p {
+    position: relative;
+    z-index: 2;
+    margin: 22px 0 0;
+    color: rgba(96, 75, 52, 0.76);
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .vip-contact-cards {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 14px;
+    margin-top: 30px;
+  }
+
+  .vip-contact-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 15px;
+    align-items: center;
+    padding: 18px;
+    border: 1px solid rgba(96, 75, 52, 0.12);
+    border-radius: 24px;
+    color: #604b34;
+    background: rgba(255, 255, 255, 0.32);
+    text-decoration: none;
+    transition: 0.35s ease;
+  }
+
+  .vip-contact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 34px rgba(96, 75, 52, 0.11);
+    background: rgba(255, 255, 255, 0.48);
+  }
+
+  .vip-contact-icon {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #604b34;
+    color: #f8f0e5;
+  }
+
+  .vip-contact-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+  }
+
+  .vip-contact-card small {
+    display: block;
+    margin-bottom: 5px;
+    color: rgba(96, 75, 52, 0.62);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .vip-contact-card strong {
+    display: block;
+    color: #604b34;
+    font-size: 15px;
+    line-height: 1.45;
+    font-weight: 600;
+  }
+
+  .vip-contact-socials {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .vip-contact-socials a {
+    width: 46px;
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(96, 75, 52, 0.14);
+    border-radius: 50%;
+    color: #604b34;
+    background: rgba(248, 240, 229, 0.72);
+    box-shadow: 0 10px 24px rgba(96, 75, 52, 0.1);
+    transition: transform 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .vip-contact-socials a:hover,
+  .vip-contact-socials a:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(96, 75, 52, 0.16);
+  }
+
+  .vip-contact-socials img {
+    display: block;
+    width: 21px;
+    height: 21px;
+  }
+
+  .vip-contact-actions {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .vip-contact-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    min-width: 150px;
+    padding: 14px 24px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: 0.35s ease;
+  }
+
+  .vip-contact-btn.main {
+    color: #ffffff;
+    background: #604b34;
+    box-shadow: 0 16px 36px rgba(96, 75, 52, 0.22);
+  }
+
+  .vip-contact-btn.light {
+    color: #604b34;
+    border: 1px solid rgba(96, 75, 52, 0.26);
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .vip-contact-btn:hover {
+    transform: translateY(-4px);
+  }
+
+  .vip-contact-btn.light:hover {
+    color: #ffffff;
+    background: #604b34;
+  }
+
+  .vip-contact-panel {
+    padding: 24px;
+  }
+
+  .vip-panel-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 8px 22px;
+  }
+
+  .vip-google-circle {
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #604b34;
+    background: #f8f0e5;
+    font-size: 31px;
+    font-weight: 700;
+    box-shadow: 0 14px 34px rgba(96, 75, 52, 0.12);
+  }
+
+  .vip-google-circle img {
+    display: block;
+    width: 26px;
+    height: 26px;
+  }
+
+  .vip-panel-top span {
+    display: block;
+    margin-bottom: 5px;
+    color: rgba(96, 75, 52, 0.62);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .vip-panel-top h4 {
+    margin: 0;
+    color: #604b34;
+    font-family: "Forum", serif;
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 400;
+  }
+
+  .vip-hours-box {
+    position: relative;
+    z-index: 2;
+    padding: 24px;
+    border-radius: 28px;
+    color: #f8f0e5;
+    background:
+      linear-gradient(135deg, rgba(96, 75, 52, 0.96), rgba(96, 75, 52, 0.86)),
+      #604b34;
+    box-shadow: 0 22px 48px rgba(96, 75, 52, 0.18);
+  }
+
+  .vip-hours-title {
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(225, 219, 207, 0.18);
+  }
+
+  .vip-hours-title small {
+    display: block;
+    margin-bottom: 7px;
+    color: rgba(225, 219, 207, 0.72);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .vip-hours-title strong {
+    display: block;
+    font-family: "Forum", serif;
+    font-size: 31px;
+    line-height: 1;
+    font-weight: 400;
+    color: #f8f0e5;
+  }
+
+  .vip-hours-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0 0;
+  }
+
+  .vip-hours-box li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(225, 219, 207, 0.14);
+  }
+
+  .vip-hours-box li:last-child {
+    border-bottom: 0;
+  }
+
+  .vip-hours-box li span {
+    color: rgba(225, 219, 207, 0.78);
+    font-size: 14px;
+  }
+
+  .vip-hours-box li strong {
+    color: #f8f0e5;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .vip-map-card {
+    position: relative;
+    z-index: 2;
+    height: 315px;
+    margin-top: 18px;
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid rgba(96, 75, 52, 0.12);
+    box-shadow: 0 18px 40px rgba(96, 75, 52, 0.11);
+  }
+
+  .vip-map-card iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    filter: saturate(0.75) contrast(0.95);
+  }
+
+  @media (max-width: 991px) {
+    .vip-contact-section {
+      padding: 82px 0;
+    }
+
+    .vip-contact-section::before {
+      inset: 14px;
+      border-radius: 28px;
+    }
+
+    .vip-contact-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 575px) {
+    .vip-contact-section {
+      padding: 64px 0;
+    }
+
+    .vip-contact-section::before {
+      inset: 10px;
+      border-radius: 22px;
+    }
+
+    .vip-contact-container {
+      width: 88%;
+    }
+
+    .vip-contact-heading {
+      margin-bottom: 32px;
+    }
+
+    .vip-contact-heading span {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+    }
+
+    .vip-contact-heading span::before,
+    .vip-contact-heading span::after {
+      width: 28px;
+    }
+
+    .vip-contact-heading h2 {
+      font-size: 43px;
+    }
+
+    .vip-contact-heading p {
+      font-size: 15.5px;
+      line-height: 1.7;
+    }
+
+    .vip-contact-info,
+    .vip-contact-panel {
+      border-radius: 28px;
+    }
+
+    .vip-contact-info {
+      padding: 24px;
+      text-align: center;
+    }
+
+    .vip-contact-label {
+      justify-content: center;
+      font-size: 11px;
+    }
+
+    .vip-contact-label span {
+      width: 28px;
+    }
+
+    .vip-contact-info h3 {
+      font-size: 39px;
+    }
+
+    .vip-contact-info p {
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .vip-contact-card {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+      padding: 18px;
+      border-radius: 22px;
+    }
+
+    .vip-contact-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .vip-contact-btn {
+      width: 100%;
+      min-height: 50px;
+    }
+
+    .vip-contact-panel {
+      padding: 20px;
+    }
+
+    .vip-panel-top {
+      justify-content: center;
+      text-align: center;
+      padding-bottom: 20px;
+    }
+
+    .vip-panel-top h4 {
+      font-size: 30px;
+    }
+
+    .vip-hours-box {
+      padding: 20px;
+      border-radius: 24px;
+    }
+
+    .vip-hours-title strong {
+      font-size: 28px;
+    }
+
+    .vip-hours-box li {
+      align-items: flex-start;
+    }
+
+    .vip-hours-box li span,
+    .vip-hours-box li strong {
+      font-size: 13.5px;
+    }
+
+    .vip-map-card {
+      height: 280px;
+      border-radius: 24px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .vip-contact-container {
+      width: 90%;
+    }
+
+    .vip-contact-heading h2 {
+      font-size: 39px;
+    }
+
+    .vip-contact-info h3 {
+      font-size: 36px;
+    }
+  }
+</style>
+
+<style>
+  /* Contact content stays legible through a four-level text hierarchy. */
+  .vip-contact-heading h2,
+  .vip-contact-info h3,
+  .vip-contact-card strong,
+  .vip-panel-top h4 {
+    color: #3e3225;
+  }
+
+  .vip-contact-heading p,
+  .vip-contact-info p {
+    color: #5f584f;
+  }
+
+  .vip-contact-heading span,
+  .vip-contact-label,
+  .vip-contact-card small {
+    color: #785a36;
+  }
+
+  .vip-panel-top span {
+    color: #786e62;
+  }
+</style>
+
+  </main>
+  <footer class="site-footer">
+    <div>Solar Nails &amp; Lounge &middot; 2125 Pickwick Dr, Camarillo, CA 93010</div>
+    <div><a href="tel:+18053841122">(805) 384-1122</a> &middot; Mon&ndash;Sat: 9:00 AM&ndash;7:00 PM &middot; Sun: Closed</div>
+  </footer>
+</body>
+</html>
