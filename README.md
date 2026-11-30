@@ -18,6 +18,7 @@ The five HTML files in this folder are updated, ready-to-paste page sections for
 - `03-services.html`
 - `04-reviews.html`
 - `05-contact.html`
+- `06-footer.html`
 
 Contact details used throughout:
 

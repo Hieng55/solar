@@ -1,0 +1,311 @@
+<footer class="solar-footer" id="footer">
+  <div class="solar-footer-orb orb-one" aria-hidden="true"></div>
+  <div class="solar-footer-orb orb-two" aria-hidden="true"></div>
+
+  <div class="solar-footer-container">
+    <div class="solar-footer-grid">
+      <div class="solar-footer-brand">
+        <a href="index.html#home" class="solar-footer-logo" aria-label="Solar Nails and Lounge home">
+          <img src="images/solar remove background.png" alt="Solar Nails &amp; Lounge">
+        </a>
+        <p>
+          Solar Nails &amp; Lounge is your relaxing nail salon in Camarillo, CA,
+          offering manicures, spa pedicures, nail enhancements and waxing in a
+          warm, modern atmosphere.
+        </p>
+        <div class="solar-footer-actions">
+          <a href="tel:+18053841122" class="solar-footer-btn primary">Call Now</a>
+          <a href="https://maps.google.com/?cid=12135291861864488612" target="_blank" rel="noopener" class="solar-footer-btn secondary">Get Direction</a>
+        </div>
+      </div>
+
+      <nav class="solar-footer-column" aria-label="Footer pages">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="reviews.html">Google Reviews</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <nav class="solar-footer-column" aria-label="Footer services">
+        <h2>Services</h2>
+        <ul>
+          <li><a href="services.html#manicure">Manicure</a></li>
+          <li><a href="services.html#pedicures">Pedicures</a></li>
+          <li><a href="services.html#nail-enhancement">Nails Enhancement</a></li>
+          <li><a href="services.html#additional-services">Additional Services</a></li>
+          <li><a href="services.html#wax">Wax</a></li>
+          <li><a href="services.html#children-services">For Children</a></li>
+        </ul>
+      </nav>
+
+      <div class="solar-footer-contact">
+        <h2>Contact</h2>
+        <a class="solar-footer-info" href="https://maps.google.com/?cid=12135291861864488612" target="_blank" rel="noopener">
+          <span>Address</span>
+          <strong>2125 Pickwick Dr, Camarillo, CA 93010</strong>
+        </a>
+        <a class="solar-footer-info" href="tel:+18053841122">
+          <span>Phone</span>
+          <strong>(805) 384-1122</strong>
+        </a>
+        <div class="solar-footer-hours">
+          <span>Business Hours</span>
+          <div><p>Mon - Sat</p><strong>9:00 AM - 7:00 PM</strong></div>
+          <div><p>Sun</p><strong>Closed</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="solar-footer-middle">
+      <div class="solar-footer-socials" aria-label="Solar Nails and Lounge social links">
+        <a href="https://www.facebook.com/solarnailsandlounge2125/" target="_blank" rel="noopener" aria-label="Facebook">
+          <img src="images/facebook.svg" alt="" aria-hidden="true">
+        </a>
+        <a href="https://www.instagram.com/solarnailsandlounge/" target="_blank" rel="noopener" aria-label="Instagram">
+          <img src="images/instagram.svg" alt="" aria-hidden="true">
+        </a>
+        <a href="https://maps.google.com/?cid=12135291861864488612" target="_blank" rel="noopener" aria-label="Google Maps">
+          <img src="images/google.svg" alt="" aria-hidden="true">
+        </a>
+      </div>
+      <p>Beauty &bull; Relaxation &bull; Confidence</p>
+    </div>
+
+    <div class="solar-footer-bottom">
+      <p>&copy; 2026 Solar Nails &amp; Lounge. All Rights Reserved.</p>
+      <p>Designed for a beautiful nail salon experience.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .solar-footer {
+    position: relative;
+    overflow: hidden;
+    padding: 86px 0 26px;
+    color: #3e3225;
+    background:
+      radial-gradient(circle at 12% 10%, rgba(197, 166, 126, 0.3), transparent 28%),
+      radial-gradient(circle at 88% 12%, rgba(209, 185, 150, 0.26), transparent 26%),
+      linear-gradient(135deg, #ddcbb0, #f8f0e5 55%, #eadeca);
+    font-family: "Jost", sans-serif;
+  }
+
+  .solar-footer * { box-sizing: border-box; }
+
+  .solar-footer::before {
+    content: "";
+    position: absolute;
+    inset: 22px;
+    z-index: 1;
+    border: 1px solid rgba(96, 75, 52, 0.14);
+    border-radius: 36px;
+    pointer-events: none;
+  }
+
+  .solar-footer-orb {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(96, 75, 52, 0.07);
+    pointer-events: none;
+  }
+
+  .solar-footer-orb.orb-one { width: 320px; height: 320px; left: -140px; top: 90px; }
+  .solar-footer-orb.orb-two { width: 260px; height: 260px; right: -100px; bottom: 80px; }
+
+  .solar-footer-container {
+    position: relative;
+    z-index: 2;
+    width: min(1220px, 90%);
+    margin: 0 auto;
+  }
+
+  .solar-footer-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.72fr 0.9fr 1.08fr;
+    align-items: start;
+    gap: 34px;
+  }
+
+  .solar-footer-logo {
+    width: 190px;
+    max-width: 100%;
+    display: inline-flex;
+  }
+
+  .solar-footer-logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 28px rgba(96, 75, 52, 0.14));
+  }
+
+  .solar-footer-brand > p {
+    max-width: 390px;
+    margin: 22px 0 0;
+    color: #5f584f;
+    font-size: 15.5px;
+    line-height: 1.8;
+  }
+
+  .solar-footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+  }
+
+  .solar-footer-btn {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 22px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: transform 0.25s ease;
+  }
+
+  .solar-footer-btn:hover { transform: translateY(-3px); }
+  .solar-footer-btn.primary { color: #ffffff; background: #604b34; }
+  .solar-footer-btn.secondary { border: 1px solid rgba(96, 75, 52, 0.28); color: #604b34; background: rgba(248, 240, 229, 0.45); }
+
+  .solar-footer-column h2,
+  .solar-footer-contact h2 {
+    margin: 0 0 20px;
+    color: #3e3225;
+    font: 400 34px/1 "Forum", serif;
+    letter-spacing: -0.035em;
+  }
+
+  .solar-footer-column ul { margin: 0; padding: 0; list-style: none; }
+  .solar-footer-column li + li { margin-top: 12px; }
+
+  .solar-footer-column a {
+    color: #5f584f;
+    font-size: 14.5px;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .solar-footer-column a:hover,
+  .solar-footer-column a:focus-visible { display: inline-block; color: #604b34; transform: translateX(4px); }
+
+  .solar-footer-contact { display: grid; gap: 12px; }
+
+  .solar-footer-info,
+  .solar-footer-hours {
+    display: block;
+    padding: 16px 17px;
+    border: 1px solid rgba(96, 75, 52, 0.14);
+    border-radius: 20px;
+    color: #3e3225;
+    background: rgba(248, 240, 229, 0.45);
+    text-decoration: none;
+  }
+
+  .solar-footer-info span,
+  .solar-footer-hours > span {
+    display: block;
+    margin-bottom: 6px;
+    color: #785a36;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .solar-footer-info strong { display: block; font-size: 14px; line-height: 1.45; font-weight: 600; }
+
+  .solar-footer-hours div {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(96, 75, 52, 0.12);
+  }
+
+  .solar-footer-hours div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .solar-footer-hours p { margin: 0; color: #5f584f; font-size: 13.5px; }
+  .solar-footer-hours strong { font-size: 13.5px; text-align: right; }
+
+  .solar-footer-middle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    margin-top: 52px;
+    padding: 24px 0;
+    border-top: 1px solid rgba(96, 75, 52, 0.14);
+    border-bottom: 1px solid rgba(96, 75, 52, 0.14);
+  }
+
+  .solar-footer-socials { display: flex; align-items: center; gap: 12px; }
+
+  .solar-footer-socials a {
+    width: 46px;
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(96, 75, 52, 0.16);
+    border-radius: 50%;
+    background: rgba(248, 240, 229, 0.68);
+    box-shadow: 0 10px 24px rgba(96, 75, 52, 0.1);
+    transition: transform 0.25s ease;
+  }
+
+  .solar-footer-socials a:hover { transform: translateY(-3px); }
+  .solar-footer-socials img { display: block; width: 22px; height: 22px; }
+
+  .solar-footer-middle > p {
+    margin: 0;
+    color: #785a36;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .solar-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding-top: 22px;
+  }
+
+  .solar-footer-bottom p { margin: 0; color: #5f584f; font-size: 13px; line-height: 1.5; }
+
+  @media (max-width: 1050px) {
+    .solar-footer-grid { grid-template-columns: 1.15fr 0.75fr 0.9fr; }
+    .solar-footer-contact { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 768px) {
+    .solar-footer { padding: 66px 0 calc(28px + env(safe-area-inset-bottom)); }
+    .solar-footer::before { inset: 10px; border-radius: 26px; }
+    .solar-footer-container { width: 88%; }
+    .solar-footer-grid { grid-template-columns: 1fr; gap: 34px; text-align: center; }
+    .solar-footer-logo { width: 165px; margin: 0 auto; }
+    .solar-footer-brand > p { margin-left: auto; margin-right: auto; }
+    .solar-footer-actions { display: grid; grid-template-columns: 1fr; }
+    .solar-footer-btn { width: 100%; }
+    .solar-footer-column ul { display: grid; gap: 10px; }
+    .solar-footer-column li + li { margin-top: 0; }
+    .solar-footer-contact { width: 100%; max-width: 520px; margin: 0 auto; }
+    .solar-footer-middle, .solar-footer-bottom { flex-direction: column; text-align: center; }
+    .solar-footer-middle { margin-top: 40px; }
+    .solar-footer-middle > p { font-size: 10px; letter-spacing: 0.16em; }
+  }
+</style>

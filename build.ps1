@@ -23,6 +23,10 @@ $serviceMenu = [System.IO.File]::ReadAllText(
   (Join-Path $projectRoot 'service-menu.html')
 )
 
+$footerSection = [System.IO.File]::ReadAllText(
+  (Join-Path $projectRoot '06-footer.html')
+)
+
 $pageStart = @'
 <!doctype html>
 <html lang="en">
@@ -232,12 +236,13 @@ $pageStart = @'
         min-height: 100dvh;
         display: flex;
         flex-direction: column;
-        padding: calc(84px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+        padding: calc(74px + env(safe-area-inset-top)) 20px calc(22px + env(safe-area-inset-bottom));
         border: 0;
         border-radius: 0;
         background:
-          radial-gradient(circle at 100% 0%, rgba(197, 166, 126, 0.35), transparent 34%),
-          linear-gradient(155deg, #f8f0e5, #eadeca);
+          radial-gradient(circle at 92% 8%, rgba(197, 166, 126, 0.42), transparent 28%),
+          radial-gradient(circle at 5% 88%, rgba(209, 185, 150, 0.34), transparent 30%),
+          linear-gradient(155deg, #f8f0e5, #eadeca 68%, #ddcbb0);
         box-shadow: none;
         backdrop-filter: blur(18px);
         overflow-y: auto;
@@ -249,64 +254,78 @@ $pageStart = @'
         to { opacity: 1; transform: translateY(0); }
       }
 
-      .mobile-menu-panel > span {
+      .mobile-menu-glow {
+        position: fixed;
+        z-index: -1;
         display: block;
-        padding: 8px 8px 18px;
-        color: #785a36;
-        font: 700 10px/1 "Jost", sans-serif;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
+        border: 1px solid rgba(96, 75, 52, 0.08);
+        border-radius: 50%;
+        pointer-events: none;
       }
 
-      .mobile-menu-links {
-        display: grid;
-        gap: 8px;
+      .mobile-menu-glow.glow-one { width: 240px; height: 240px; top: -105px; left: -75px; }
+      .mobile-menu-glow.glow-two { width: 190px; height: 190px; right: -85px; bottom: 90px; }
+
+      .mobile-menu-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 18px;
+        padding-right: 52px;
       }
+
+      .mobile-menu-brand img { width: 90px; height: 54px; object-fit: contain; }
+      .mobile-menu-brand small { display: block; margin-bottom: 4px; color: #785a36; font: 700 9px/1 "Jost", sans-serif; letter-spacing: 0.16em; text-transform: uppercase; }
+      .mobile-menu-brand strong { color: #3e3225; font: 400 18px/1.1 "Forum", serif; }
+
+      .mobile-menu-intro { margin-bottom: 14px; }
+      .mobile-menu-intro > span { display: inline-flex; align-items: center; gap: 9px; color: #785a36; font: 700 9px/1 "Jost", sans-serif; letter-spacing: 0.18em; text-transform: uppercase; }
+      .mobile-menu-intro > span::before { content: ""; width: 25px; height: 1px; background: currentColor; }
+      .mobile-menu-intro h2 { margin: 8px 0 0; color: #3e3225; font: 400 29px/1 "Forum", serif; letter-spacing: -0.02em; }
+
+      .mobile-menu-links { display: grid; gap: 7px; }
 
       .mobile-menu-links a {
-        min-height: 58px;
-        display: flex;
+        position: relative;
+        min-height: 61px;
+        display: grid;
+        grid-template-columns: 34px 1fr auto;
         align-items: center;
-        justify-content: space-between;
-        padding: 0 16px;
+        gap: 10px;
+        padding: 8px 15px 8px 11px;
         border: 1px solid rgba(96, 75, 52, 0.1);
-        border-radius: 18px;
+        border-radius: 20px;
         color: #3e3225;
-        background: rgba(248, 240, 229, 0.5);
-        font: 600 16px/1 "Jost", sans-serif;
+        background: rgba(248, 240, 229, 0.56);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
         text-decoration: none;
+        opacity: 0;
+        transform: translateY(10px);
+        animation: mobileLinkIn 0.35s ease forwards;
       }
 
-      .mobile-menu-links a::after {
-        content: "";
-        width: 8px;
-        height: 8px;
-        border-top: 1.5px solid currentColor;
-        border-right: 1.5px solid currentColor;
-        color: #c5a67e;
-        transform: rotate(45deg);
-      }
+      .mobile-menu-links a:nth-child(1) { animation-delay: 0.05s; }
+      .mobile-menu-links a:nth-child(2) { animation-delay: 0.09s; }
+      .mobile-menu-links a:nth-child(3) { animation-delay: 0.13s; }
+      .mobile-menu-links a:nth-child(4) { animation-delay: 0.17s; }
+      .mobile-menu-links a:nth-child(5) { animation-delay: 0.21s; }
 
-      .mobile-menu-links a:hover,
-      .mobile-menu-links a:focus-visible {
-        color: #ffffff;
-        background: #604b34;
-      }
+      @keyframes mobileLinkIn { to { opacity: 1; transform: translateY(0); } }
 
-      .mobile-menu-call {
-        min-height: 54px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-top: auto;
-        border-radius: 18px;
-        color: #ffffff;
-        background: #604b34;
-        font: 700 12px/1 "Jost", sans-serif;
-        letter-spacing: 0.1em;
-        text-decoration: none;
-        text-transform: uppercase;
-      }
+      .mobile-menu-links a > small { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: #604b34; background: #ddcbb0; font: 700 9px/1 "Jost", sans-serif; }
+      .mobile-menu-links a > span { min-width: 0; }
+      .mobile-menu-links a strong { display: block; margin-bottom: 4px; font: 400 21px/0.95 "Forum", serif; }
+      .mobile-menu-links a em { display: block; color: #786e62; font: 500 9px/1 "Jost", sans-serif; letter-spacing: 0.05em; text-transform: uppercase; }
+
+      .mobile-menu-links a::after { content: ""; width: 8px; height: 8px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; color: #c5a67e; transform: rotate(45deg); }
+      .mobile-menu-links a:hover, .mobile-menu-links a:focus-visible { color: #ffffff; background: #604b34; }
+      .mobile-menu-links a:hover small, .mobile-menu-links a:focus-visible small { color: #604b34; background: #f8f0e5; }
+      .mobile-menu-links a:hover em, .mobile-menu-links a:focus-visible em { color: #eadeca; }
+
+      .mobile-menu-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; padding-top: 16px; }
+      .mobile-menu-actions a { min-height: 54px; display: flex; align-items: center; justify-content: center; border-radius: 18px; font: 700 12px/1 "Jost", sans-serif; letter-spacing: 0.1em; text-decoration: none; text-transform: uppercase; }
+      .mobile-menu-call { color: #ffffff; background: #604b34; }
+      .mobile-menu-direction { border: 1px solid rgba(96, 75, 52, 0.2); color: #604b34; background: rgba(248, 240, 229, 0.58); }
 
       .mobile-page-menu[open] + .app-nav {
         opacity: 0;
@@ -392,15 +411,27 @@ $pageStart = @'
   <details class="mobile-page-menu">
       <summary aria-label="Open page menu"><span class="hamburger-icon" aria-hidden="true"></span></summary>
       <div class="mobile-menu-panel">
-        <span>Explore</span>
+        <span class="mobile-menu-glow glow-one" aria-hidden="true"></span>
+        <span class="mobile-menu-glow glow-two" aria-hidden="true"></span>
+        <div class="mobile-menu-brand">
+          <img src="images/solar remove background.png" alt="">
+          <div><small>Solar Nails &amp; Lounge</small><strong>Beauty, softly elevated.</strong></div>
+        </div>
+        <div class="mobile-menu-intro">
+          <span>Explore</span>
+          <h2>Where would you like to go?</h2>
+        </div>
         <nav class="mobile-menu-links" aria-label="Mobile page menu">
-          <a href="index.html#home">Home</a>
-          <a href="about.html">About</a>
-          <a href="services.html">Services</a>
-          <a href="reviews.html">Reviews</a>
-          <a href="contact.html">Contact</a>
+          <a href="index.html#home"><small>01</small><span><strong>Home</strong><em>Welcome &amp; highlights</em></span></a>
+          <a href="about.html"><small>02</small><span><strong>About</strong><em>Our salon story</em></span></a>
+          <a href="services.html"><small>03</small><span><strong>Services</strong><em>Menu &amp; pricing</em></span></a>
+          <a href="reviews.html"><small>04</small><span><strong>Reviews</strong><em>Guest experiences</em></span></a>
+          <a href="contact.html"><small>05</small><span><strong>Contact</strong><em>Visit &amp; connect</em></span></a>
         </nav>
-        <a class="mobile-menu-call" href="tel:+18053841122">Call Now</a>
+        <div class="mobile-menu-actions">
+          <a class="mobile-menu-call" href="tel:+18053841122">Call Now</a>
+          <a class="mobile-menu-direction" href="https://maps.google.com/?cid=12135291861864488612" target="_blank" rel="noopener">Direction</a>
+        </div>
       </div>
   </details>
   <nav class="app-nav" aria-label="Mobile app navigation">
@@ -415,10 +446,6 @@ $pageStart = @'
 
 $pageEnd = @'
   </main>
-  <footer class="site-footer">
-    <div>Solar Nails &amp; Lounge &middot; 2125 Pickwick Dr, Camarillo, CA 93010</div>
-    <div><a href="tel:+18053841122">(805) 384-1122</a> &middot; Mon&ndash;Sat: 9:00 AM&ndash;7:00 PM &middot; Sun: Closed</div>
-  </footer>
 </body>
 </html>
 '@
@@ -445,7 +472,7 @@ function Get-PageStart {
 }
 
 $indexStart = Get-PageStart -Title 'Solar Nails &amp; Lounge | Camarillo, CA' -PageKey 'home'
-$document = $indexStart + "`r`n" + ($sections -join "`r`n`r`n") + "`r`n" + $pageEnd
+$document = $indexStart + "`r`n" + ($sections -join "`r`n`r`n") + "`r`n" + $footerSection + "`r`n" + $pageEnd
 [System.IO.File]::WriteAllText(
   (Join-Path $projectRoot 'index.html'),
   $document,
@@ -461,7 +488,7 @@ $standalonePages = @(
 
 foreach ($page in $standalonePages) {
   $standaloneStart = Get-PageStart -Title $page.Title -PageKey $page.Key
-  $standaloneDocument = $standaloneStart + "`r`n" + $page.Section + "`r`n" + $pageEnd
+  $standaloneDocument = $standaloneStart + "`r`n" + $page.Section + "`r`n" + $footerSection + "`r`n" + $pageEnd
   [System.IO.File]::WriteAllText(
     (Join-Path $projectRoot $page.File),
     $standaloneDocument,

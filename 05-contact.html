@@ -740,13 +740,18 @@
     }
 
     .vip-contact-actions {
-      display: grid;
-      grid-template-columns: 1fr;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
     }
 
     .vip-contact-btn {
-      width: 100%;
-      min-height: 50px;
+      width: auto;
+      min-width: 132px;
+      max-width: 165px;
+      min-height: 44px;
+      flex: 1 1 132px;
+      padding: 11px 16px;
     }
 
     .vip-contact-panel {
