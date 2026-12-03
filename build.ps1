@@ -38,12 +38,59 @@ $pageStart = @'
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Solar Nails">
-  <meta name="description" content="Solar Nails &amp; Lounge in Camarillo, California. Manicures, pedicures, nail enhancements, waxing, and beauty services.">
-  <title>Solar Nails &amp; Lounge | Camarillo, CA</title>
+  <meta name="description" content="__PAGE_DESCRIPTION__">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="format-detection" content="telephone=yes">
+  <title>__PAGE_TITLE__</title>
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Solar Nails &amp; Lounge">
+  <meta property="og:title" content="__PAGE_TITLE__">
+  <meta property="og:description" content="__PAGE_DESCRIPTION__">
+  <meta property="og:image" content="https://raw.githubusercontent.com/Hieng55/solar/main/images/Solar%20Nails%20%26%20Lounge.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="686">
+  <meta property="og:image:height" content="687">
+  <meta property="og:image:alt" content="Solar Nails &amp; Lounge in Camarillo, California">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="__PAGE_TITLE__">
+  <meta name="twitter:description" content="__PAGE_DESCRIPTION__">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/Hieng55/solar/main/images/Solar%20Nails%20%26%20Lounge.jpg">
+  <meta name="twitter:image:alt" content="Solar Nails &amp; Lounge in Camarillo, California">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Forum&amp;family=Jost:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="icon" href="images/solar remove background.png" type="image/png">
   <link rel="manifest" href="manifest.webmanifest">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NailSalon",
+    "name": "Solar Nails & Lounge",
+    "image": "https://raw.githubusercontent.com/Hieng55/solar/main/images/Solar%20Nails%20%26%20Lounge.jpg",
+    "telephone": "+1-805-384-1122",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "2125 Pickwick Dr",
+      "addressLocality": "Camarillo",
+      "addressRegion": "CA",
+      "postalCode": "93010",
+      "addressCountry": "US"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "09:00",
+        "closes": "19:00"
+      }
+    ],
+    "sameAs": [
+      "https://www.facebook.com/solarnailsandlounge2125/",
+      "https://www.instagram.com/solarnailsandlounge/"
+    ]
+  }
+  </script>
   <style>
     html {
       scroll-behavior: smooth;
@@ -399,7 +446,7 @@ $pageStart = @'
 <body data-page="home">
   <header class="site-header">
     <a class="site-brand" href="#home" aria-label="Solar Nails &amp; Lounge home">
-      <img src="images/solar remove background.png" alt="Solar Nails &amp; Lounge">
+      <img src="images/solar remove background.png" alt="Solar Nails &amp; Lounge" width="717" height="482" decoding="async">
     </a>
     <nav class="site-nav" aria-label="Primary navigation">
       <a href="#home">Home</a>
@@ -417,7 +464,7 @@ $pageStart = @'
         <span class="mobile-menu-glow glow-one" aria-hidden="true"></span>
         <span class="mobile-menu-glow glow-two" aria-hidden="true"></span>
         <div class="mobile-menu-brand">
-          <img src="images/solar remove background.png" alt="">
+          <img src="images/solar remove background.png" alt="" width="717" height="482" decoding="async">
           <div><small>Solar Nails &amp; Lounge</small><strong>Beauty, softly elevated.</strong></div>
         </div>
         <div class="mobile-menu-intro">
@@ -460,13 +507,13 @@ function Get-PageStart {
     [Parameter(Mandatory)]
     [string]$Title,
     [Parameter(Mandatory)]
-    [string]$PageKey
+    [string]$PageKey,
+    [Parameter(Mandatory)]
+    [string]$Description
   )
 
-  $result = $pageStart.Replace(
-    'Solar Nails &amp; Lounge | Camarillo, CA',
-    $Title
-  )
+  $result = $pageStart.Replace('__PAGE_TITLE__', $Title)
+  $result = $result.Replace('__PAGE_DESCRIPTION__', $Description)
   $result = $result.Replace('href="#home"', 'href="index.html#home"')
   $result = $result.Replace('href="#about"', 'href="about.html"')
   $result = $result.Replace('href="#service-categories"', 'href="services.html"')
@@ -477,7 +524,8 @@ function Get-PageStart {
   return $result
 }
 
-$indexStart = Get-PageStart -Title 'Solar Nails &amp; Lounge | Camarillo, CA' -PageKey 'home'
+$indexDescription = 'Solar Nails &amp; Lounge is a nail salon in Camarillo, CA offering manicures, pedicures, nail enhancements, waxing and custom nail art. Call (805) 384-1122.'
+$indexStart = Get-PageStart -Title 'Solar Nails &amp; Lounge | Nail Salon in Camarillo, CA' -PageKey 'home' -Description $indexDescription
 $document = $indexStart + "`r`n" + ($sections -join "`r`n`r`n") + "`r`n" + $footerSection + "`r`n" + $pageEnd
 [System.IO.File]::WriteAllText(
   (Join-Path $projectRoot 'index.html'),
@@ -486,16 +534,25 @@ $document = $indexStart + "`r`n" + ($sections -join "`r`n`r`n") + "`r`n" + $foot
 )
 
 $standalonePages = @(
-  @{ File = 'about.html'; Key = 'about'; Title = 'About | Solar Nails &amp; Lounge'; Section = $sections[1] },
-  @{ File = 'services.html'; Key = 'services'; Title = 'Services | Solar Nails &amp; Lounge'; Section = $serviceMenu },
-  @{ File = 'reviews.html'; Key = 'reviews'; Title = 'Reviews | Solar Nails &amp; Lounge'; Section = $sections[3] },
-  @{ File = 'gallery.html'; Key = 'gallery'; Title = 'Gallery | Solar Nails &amp; Lounge'; Section = $sections[4] },
-  @{ File = 'contact.html'; Key = 'contact'; Title = 'Contact | Solar Nails &amp; Lounge'; Section = $sections[5] }
+  @{ File = 'about.html'; Key = 'about'; Title = 'About Our Camarillo Nail Salon | Solar Nails &amp; Lounge'; Description = 'Meet Solar Nails &amp; Lounge, a welcoming nail salon in Camarillo focused on thoughtful care, modern nail artistry and a relaxing guest experience.'; Section = $sections[1] },
+  @{ File = 'services.html'; Key = 'services'; Title = 'Nail Services &amp; Prices in Camarillo | Solar Nails &amp; Lounge'; Description = 'Explore manicure, pedicure, acrylic, Gel-X, dip powder, waxing and beauty service prices at Solar Nails &amp; Lounge in Camarillo, California.'; Section = $serviceMenu },
+  @{ File = 'reviews.html'; Key = 'reviews'; Title = 'Client Reviews | Solar Nails &amp; Lounge Camarillo'; Description = 'Read guest reviews for Solar Nails &amp; Lounge in Camarillo and discover why clients choose us for manicures, pedicures and custom nail designs.'; Section = $sections[3] },
+  @{ File = 'gallery.html'; Key = 'gallery'; Title = 'Nail Art Gallery | Solar Nails &amp; Lounge Camarillo'; Description = 'Browse recent manicures and custom nail art from Solar Nails &amp; Lounge in Camarillo, including gold details, gems, florals and elegant finishes.'; Section = $sections[4] },
+  @{ File = 'contact.html'; Key = 'contact'; Title = 'Contact Solar Nails &amp; Lounge | Camarillo, CA'; Description = 'Visit Solar Nails &amp; Lounge at 2125 Pickwick Dr in Camarillo, CA. View salon hours, get directions or call (805) 384-1122 to book.'; Section = $sections[5] }
 )
 
 foreach ($page in $standalonePages) {
-  $standaloneStart = Get-PageStart -Title $page.Title -PageKey $page.Key
-  $standaloneDocument = $standaloneStart + "`r`n" + $page.Section + "`r`n" + $footerSection + "`r`n" + $pageEnd
+  $standaloneStart = Get-PageStart -Title $page.Title -PageKey $page.Key -Description $page.Description
+  $standaloneSection = $page.Section
+  if ($standaloneSection -notmatch '<h1(?:\s|>)') {
+    $primaryHeading = [regex]::new('(?s)<h2(?<attrs>[^>]*)>(?<content>.*?)</h2>')
+    $standaloneSection = $primaryHeading.Replace($standaloneSection, '<h1${attrs}>${content}</h1>', 1)
+    $standaloneSection = $standaloneSection.Replace('.vip-about-heading h2', '.vip-about-heading :is(h1, h2)')
+    $standaloneSection = $standaloneSection.Replace('.vip-review-heading h2', '.vip-review-heading :is(h1, h2)')
+    $standaloneSection = $standaloneSection.Replace('.solar-gallery__heading h2', '.solar-gallery__heading :is(h1, h2)')
+    $standaloneSection = $standaloneSection.Replace('.vip-contact-heading h2', '.vip-contact-heading :is(h1, h2)')
+  }
+  $standaloneDocument = $standaloneStart + "`r`n" + $standaloneSection + "`r`n" + $footerSection + "`r`n" + $pageEnd
   [System.IO.File]::WriteAllText(
     (Join-Path $projectRoot $page.File),
     $standaloneDocument,
