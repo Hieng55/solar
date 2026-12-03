@@ -6,6 +6,7 @@ $sectionFiles = @(
   '02-about.html',
   '03-services.html',
   '04-reviews.html',
+  '05-gallery.html',
   '05-contact.html'
 )
 
@@ -343,7 +344,7 @@ $pageStart = @'
         bottom: calc(8px + env(safe-area-inset-bottom));
         z-index: 2000;
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(6, 1fr);
         min-height: 66px;
         padding: 6px;
         border: 1px solid rgba(96, 75, 52, 0.12);
@@ -382,6 +383,7 @@ $pageStart = @'
       body[data-page="about"] .app-nav a[data-page="about"],
       body[data-page="services"] .app-nav a[data-page="services"],
       body[data-page="reviews"] .app-nav a[data-page="reviews"],
+      body[data-page="gallery"] .app-nav a[data-page="gallery"],
       body[data-page="contact"] .app-nav a[data-page="contact"] {
         color: #ffffff;
         background: #604b34;
@@ -404,6 +406,7 @@ $pageStart = @'
       <a href="#about">About</a>
       <a href="#service-categories">Services</a>
       <a href="#reviews">Reviews</a>
+      <a href="#gallery">Gallery</a>
       <a href="#contact">Contact</a>
       <a class="site-call" href="tel:+18053841122">Call Now</a>
     </nav>
@@ -426,7 +429,8 @@ $pageStart = @'
           <a href="about.html"><small>02</small><span><strong>About</strong><em>Our salon story</em></span></a>
           <a href="services.html"><small>03</small><span><strong>Services</strong><em>Menu &amp; pricing</em></span></a>
           <a href="reviews.html"><small>04</small><span><strong>Reviews</strong><em>Guest experiences</em></span></a>
-          <a href="contact.html"><small>05</small><span><strong>Contact</strong><em>Visit &amp; connect</em></span></a>
+          <a href="gallery.html"><small>05</small><span><strong>Gallery</strong><em>Fresh nail inspiration</em></span></a>
+          <a href="contact.html"><small>06</small><span><strong>Contact</strong><em>Visit &amp; connect</em></span></a>
         </nav>
         <div class="mobile-menu-actions">
           <a class="mobile-menu-call" href="tel:+18053841122">Call Now</a>
@@ -439,6 +443,7 @@ $pageStart = @'
     <a href="about.html" data-page="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><span>About</span></a>
     <a href="services.html" data-page="services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="7" cy="5" r="1"/><circle cx="16" cy="12" r="1"/><circle cx="10" cy="19" r="1"/></svg><span>Services</span></a>
     <a href="reviews.html" data-page="reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Reviews</span></a>
+    <a href="gallery.html" data-page="gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m5 18 5-5 3 3 2-2 4 4"/></svg><span>Gallery</span></a>
     <a href="contact.html" data-page="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg><span>Contact</span></a>
   </nav>
   <main>
@@ -466,6 +471,7 @@ function Get-PageStart {
   $result = $result.Replace('href="#about"', 'href="about.html"')
   $result = $result.Replace('href="#service-categories"', 'href="services.html"')
   $result = $result.Replace('href="#reviews"', 'href="reviews.html"')
+  $result = $result.Replace('href="#gallery"', 'href="gallery.html"')
   $result = $result.Replace('href="#contact"', 'href="contact.html"')
   $result = $result.Replace('<body data-page="home">', ('<body data-page="' + $PageKey + '">'))
   return $result
@@ -483,7 +489,8 @@ $standalonePages = @(
   @{ File = 'about.html'; Key = 'about'; Title = 'About | Solar Nails &amp; Lounge'; Section = $sections[1] },
   @{ File = 'services.html'; Key = 'services'; Title = 'Services | Solar Nails &amp; Lounge'; Section = $serviceMenu },
   @{ File = 'reviews.html'; Key = 'reviews'; Title = 'Reviews | Solar Nails &amp; Lounge'; Section = $sections[3] },
-  @{ File = 'contact.html'; Key = 'contact'; Title = 'Contact | Solar Nails &amp; Lounge'; Section = $sections[4] }
+  @{ File = 'gallery.html'; Key = 'gallery'; Title = 'Gallery | Solar Nails &amp; Lounge'; Section = $sections[4] },
+  @{ File = 'contact.html'; Key = 'contact'; Title = 'Contact | Solar Nails &amp; Lounge'; Section = $sections[5] }
 )
 
 foreach ($page in $standalonePages) {
@@ -496,4 +503,4 @@ foreach ($page in $standalonePages) {
   )
 }
 
-Write-Output 'Built the full homepage and four standalone section pages.'
+Write-Output 'Built the full homepage and five standalone section pages.'

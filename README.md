@@ -1,22 +1,24 @@
 # Solar Nails & Lounge website
 
-`index.html` is the complete one-page homepage and keeps all five sections. The About, Services, Reviews, and Contact sections also have their own standalone pages:
+`index.html` is the complete one-page homepage and keeps all six sections. The About, Services, Reviews, Gallery, and Contact sections also have their own standalone pages:
 
 - `about.html`
 - `services.html`
 - `reviews.html`
+- `gallery.html`
 - `contact.html`
 
-All pages are generated from the five independent section files by running `./build.ps1`.
+All pages are generated from the six independent section files by running `./build.ps1`.
 
 `service-menu.html` contains the full price menu used by the standalone Services page. The homepage continues to use `03-services.html` as its category overview.
 
-The five HTML files in this folder are updated, ready-to-paste page sections for Solar Nails & Lounge.
+The six HTML files in this folder are updated, ready-to-paste page sections for Solar Nails & Lounge.
 
 - `01-hero.html`
 - `02-about.html`
 - `03-services.html`
 - `04-reviews.html`
+- `05-gallery.html`
 - `05-contact.html`
 - `06-footer.html`
 
