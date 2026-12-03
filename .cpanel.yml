@@ -3,5 +3,5 @@ deployment:
   tasks:
     - export DEPLOYPATH=$HOME/public_html/
     - /bin/mkdir -p $DEPLOYPATH
-    - /bin/cp index.html about.html services.html reviews.html contact.html manifest.webmanifest $DEPLOYPATH
+    - /bin/cp index.html about.html services.html reviews.html gallery.html contact.html manifest.webmanifest $DEPLOYPATH
     - /bin/cp -R images $DEPLOYPATH
